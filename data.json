@@ -49,50 +49,32 @@
       "cover": "",
       "coverTone": "#c8dde5",
       "pdf": "note.pdf",
-      "tags": ["4컷노트", "프롤로그", "2000s"],
+      "tags": [
+        "4컷노트",
+        "프롤로그",
+        "2000s"
+      ],
       "meta": "롤러코스터 · 이소라 · D'Angelo · KIRINJI",
       "summary": "음반을 시리즈 몰아보기처럼 처음부터 끝까지 듣는 사람의 4컷 음악감상노트, 그리고 비정기 웹진 《두드리기》의 첫 예고호.",
       "essay": "우리는 음악을 감상합니다. 우리는 음악을 기록합니다. 우리는 음악을 낙서합니다.\n\n이곳은 취향을 발효시키는 작은 아카이브이자, 비정기 독립 출판 웹진 《두드리기》의 집입니다. 약 4~6개월마다 한 호씩, 직접 쓴 4컷 음감노트 스캔본과 그에 대한 설명, 셀프 인터뷰, 장소 기반 도슨트, 음악사조 평행선 연구를 차곡차곡 엮어 갑니다.\n\n아직 1호를 빚는 중이지만, 먼저 4컷 청음노트 PDF를 내려받아 나만의 첫 앨범을 기록해 보세요. 마지막 4컷은 꼭 비워 두세요. 언젠가 마음이 변했을 때의 당신이 채워 넣을 자리니까요.",
       "credits": [
-        { "label": "발행", "value": "u-nha (Seulki Solène Woo)" },
-        { "label": "형태", "value": "PDF · 비정기 웹진 (4~6개월 주기)" },
-        { "label": "기본 양식", "value": "4컷 음악감상노트 (note.pdf)" }
+        {
+          "label": "발행",
+          "value": "u-nha (Seulki Solène Woo)"
+        },
+        {
+          "label": "형태",
+          "value": "PDF · 비정기 웹진 (4~6개월 주기)"
+        },
+        {
+          "label": "기본 양식",
+          "value": "4컷 음악감상노트 (note.pdf)"
+        }
       ],
-      "parallels": ["p-2000"]
+      "parallels": [
+        "p-2000"
+      ]
     }
   ],
-  "parallels": [
-    {
-      "id": "p-1970",
-      "era": "1973–1975",
-      "theme": "일렉트릭 피아노와 몽환적 소울의 씨앗",
-      "note": "부드러운 화성(Maj7·m9)과 Rhodes 사운드가 훗날 90년대 퓨전·네오소울·시티팝으로 갈라지는 출발점.",
-      "korea": "신중현·한국 록/포크 태동기",
-      "world": "Chick Corea 《Light As A Feather》 (1973) · Minnie Riperton 《Adventures In Paradise》 (1975)"
-    },
-    {
-      "id": "p-1990",
-      "era": "1989–1995",
-      "theme": "공동체와 스튜디오의 공기: 동아기획 · 하나음악",
-      "note": "화려한 상업 팝 바깥에서 연주자와 프로듀서가 한 방에 모여 빚은 질감과 여백의 미학.",
-      "korea": "빛과소금 · 봄여름가을겨울 · 장필순 · 조동익",
-      "world": "Sade · POiSON GiRL FRiEND 《MELTING MOMENT》 (1992)"
-    },
-    {
-      "id": "p-2000",
-      "era": "1999–2004",
-      "theme": "세련된 고독과 어긋난 그루브의 황금기",
-      "note": "애시드 재즈·네오소울·아트팝이 각 도시의 밤공기와 만나 앨범 단위 서사를 완성한 시기.",
-      "korea": "Rollercoaster 《일상다반사》 (2000) · 이소라 《눈썹달》 (2004) · 클래지콰이 《Instant Pig》 (2004)",
-      "world": "Cibo Matto (1999) · D'Angelo 《Voodoo》 (2000) · KIRINJI 《3》 (2000) · Floetry (2002)"
-    },
-    {
-      "id": "p-2020",
-      "era": "2020s",
-      "theme": "방구석 홈레코딩과 경계 없는 디깅",
-      "note": "거대한 스튜디오 없이도 개인의 방에서 정교한 사운드 세계관과 내면 고백을 건축하는 시대.",
-      "korea": "수민·슬롬 《미니시리즈 1·2》 · 전진희 · 혁오 & Sunset Rollercoaster 《AAA》 · cacophony",
-      "world": "Oklou 《choke enough》 · Daniel Caesar · Weyes Blood"
-    }
-  ]
+  "parallels": []
 }

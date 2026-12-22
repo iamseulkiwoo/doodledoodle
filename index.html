@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>두드리기 — doodle doodle</title>
-<meta name="description" content="비정기 독립 출판 웹진 《두드리기》 — 음악을 감상하고, 기록하고, 낙서하며 시대의 평행선을 잇습니다.">
+<meta name="description" content="비정기 독립 출판 웹진 《두드리기》 — 음악을 감상하고, 기록하고, 낙서합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
@@ -432,7 +432,7 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
       <nav>
         <a href="#archive" onclick="showView('reader')">아카이브</a>
         <a href="#note4" onclick="showView('reader')">4컷 노트</a>
-        <a href="#parallels" onclick="showView('reader')">평행선</a>
+        <a href="https://u-nha.blogspot.com" target="_blank" rel="noopener">u-nha</a>
         <a href="#subscribe" onclick="showView('reader')">구독</a>
       </nav>
     </div>
@@ -488,19 +488,6 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
       </div>
     </section>
 
-    <section class="section" id="parallels">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="sec-kicker">parallel lines</div>
-            <h2 class="sec-title">음악사조 평행선</h2>
-          </div>
-          <span class="sec-desc">국내 × 해외 동시대 사운드 계보</span>
-        </div>
-        <div class="parallel-list" id="parallelList"></div>
-      </div>
-    </section>
-
     <footer id="subscribe">
       <div class="wrap">
         <div class="sub-box">
@@ -513,6 +500,8 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
           <p class="sub-hint" id="subHint"></p>
         </div>
         <div class="footer-links">
+          <a href="https://u-nha.blogspot.com" target="_blank" rel="noopener">u-nha 블로그</a>
+          <span>·</span>
           <a id="footPdfLink" href="note.pdf" target="_blank" rel="noopener">청음노트 PDF</a>
           <span>·</span>
           <span>자유 기고 : <a id="footMailLink" href="mailto:iamseulkiwoo@gmail.com">iamseulkiwoo@gmail.com</a></span>
@@ -545,7 +534,6 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
 
       <div class="studio-tabs">
         <button class="s-tab active" type="button" onclick="switchStudioTab('issues', this)">발행물 관리</button>
-        <button class="s-tab" type="button" onclick="switchStudioTab('parallels', this)">평행선 관리</button>
         <button class="s-tab" type="button" onclick="switchStudioTab('site', this)">홈 문구 · 설정</button>
       </div>
 
@@ -557,7 +545,6 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
           <div class="field"><label>카테고리 *</label>
             <select id="f-cat">
               <option value="음감노트">음감노트</option>
-              <option value="평행선">평행선</option>
               <option value="도슨트">도슨트</option>
               <option value="인터뷰">인터뷰</option>
               <option value="기고">기고</option>
@@ -578,23 +565,6 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
           </div>
         </form>
         <div class="s-list" id="st-issue-list"></div>
-      </section>
-
-      <!-- TAB: PARALLELS -->
-      <section class="s-panel" id="st-parallels">
-        <form class="form-grid" onsubmit="saveParallelForm(event)">
-          <input type="hidden" id="p-id">
-          <div class="field"><label>시대 *</label><input id="p-era" required placeholder="예: 1999–2004"></div>
-          <div class="field"><label>테마 *</label><input id="p-theme" required placeholder="예: 세련된 고독과 어긋난 그루브"></div>
-          <div class="field full"><label>연결 메모</label><textarea id="p-note" rows="2" placeholder="두 지역이 왜 비슷한 공기를 품었는지"></textarea></div>
-          <div class="field"><label>국내 축</label><input id="p-korea" placeholder="예: 롤러코스터 · 이소라"></div>
-          <div class="field"><label>해외 축</label><input id="p-world" placeholder="예: D'Angelo · KIRINJI"></div>
-          <div class="field full" style="flex-direction:row;gap:0.5rem">
-            <button class="btn btn-accent" type="submit">평행선 저장</button>
-            <button class="btn" type="button" onclick="resetParallelForm()">새로 쓰기</button>
-          </div>
-        </form>
-        <div class="s-list" id="st-parallel-list"></div>
       </section>
 
       <!-- TAB: SITE SETTINGS -->
@@ -913,8 +883,9 @@ function renderArchive() {
 }
 
 function renderParallels() {
-  const list = data.parallels || [];
   const el = document.getElementById('parallelList');
+  if (!el) return;
+  const list = data.parallels || [];
   if (!list.length) {
     el.innerHTML = `<div class="empty-box">등록된 음악사조 평행선이 아직 없어요. 편집실에서 추가할 수 있습니다.</div>`;
     return;
@@ -1046,7 +1017,8 @@ function renderStudio() {
     </div>
   `).join('') || `<div class="empty-box">아직 발행물이 없습니다.</div>`;
 
-  document.getElementById('st-parallel-list').innerHTML = (data.parallels || []).map(p => `
+  const plEl = document.getElementById('st-parallel-list');
+  if (plEl) plEl.innerHTML = (data.parallels || []).map(p => `
     <div class="s-row">
       <div>
         <div class="s-row-title">${esc(p.era)} · ${esc(p.theme)}</div>
