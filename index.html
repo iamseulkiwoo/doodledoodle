@@ -480,7 +480,7 @@ footer{padding:2.3rem 0 calc(2.8rem + env(safe-area-inset-bottom));background:va
 .footer-contact a{text-decoration:underline;text-underline-offset:3px}
 .footer-bottom{
   text-align:center;font-size:0.72rem;color:var(--muted);
-  margin-top:0.45rem;white-space:pre-line;user-select:none;cursor:default;
+  margin-top:1.15rem;white-space:pre-line;user-select:none;cursor:default;
 }
 
 /* ── STUDIO VIEW ── */
@@ -897,13 +897,11 @@ footer{padding:2.3rem 0 calc(2.8rem + env(safe-area-inset-bottom));background:va
     </div>
   </main>
 
-  <!-- FOOTER: 링크 → 비정기 독립 웹진 doodle • doodle → Contact → Copyright -->
+  <!-- FOOTER: u-nha → 비정기 독립 웹진 doodle • doodle 두드리기 → Contact → (spacing) → AI-assisted · Copyright -->
   <footer>
     <div class="wrap">
       <div class="footer-links">
         <a href="https://u-nha.blogspot.com" target="_blank" rel="noopener">u-nha 블로그</a>
-        <span>·</span>
-        <a id="footPdfLink" href="note.pdf" target="_blank" rel="noopener">청음노트 PDF</a>
       </div>
       <div class="footer-brandline">
         <span>비정기 독립 웹진</span>
@@ -964,7 +962,7 @@ const DEFAULT_DATA = {
     doodleNote: '‘doodle’ → “두드리기”',
     mission: '비정기 독립 웹진 《두드리기》는\n음악을 감상하고 기록하며\n일상과 연결 짓습니다',
     defaultPdf: 'note.pdf',
-    footerBottom: 'Copyright © 2026 Seulki Solène Woo. All rights reserved.'
+    footerBottom: 'AI-assisted (Pickle · Claude) · Copyright © 2026 Seulki Solène Woo. All rights reserved.'
   },
   aboutBlocks: [
     {
@@ -1132,8 +1130,8 @@ function normalizeData(obj) {
   // Enforce lowercase doodle & unified '비정기 독립 웹진' wording
   merged.site.doodleNote = String(merged.site.doodleNote || '‘doodle’ → “두드리기”').replace(/Doodle/g, 'doodle');
   merged.site.mission = String(merged.site.mission || '').replace(/비정기 독립 출판물|비정기 독립 출판 웹진/g, '비정기 독립 웹진');
-  if (!merged.site.footerBottom || merged.site.footerBottom.includes('비정기 독립') || merged.site.footerBottom.includes('u-nha.blogspot.com')) {
-    merged.site.footerBottom = 'Copyright © 2026 Seulki Solène Woo. All rights reserved.';
+  if (!merged.site.footerBottom || merged.site.footerBottom.includes('비정기 독립') || merged.site.footerBottom.includes('u-nha.blogspot.com') || !merged.site.footerBottom.includes('AI-assisted')) {
+    merged.site.footerBottom = 'AI-assisted (Pickle · Claude) · Copyright © 2026 Seulki Solène Woo. All rights reserved.';
   }
   // Migrate legacy about object -> 1-column aboutBlocks array
   if (!Array.isArray(merged.aboutBlocks)) {
@@ -1230,8 +1228,9 @@ function renderSite() {
   document.getElementById('hdr-title').textContent = s.title || '두드리기';
   const pdf = s.defaultPdf || 'note.pdf';
   document.getElementById('btn-top-pdf').href = pdf;
-  document.getElementById('footPdfLink').href = pdf;
-  document.getElementById('txt-footer-bottom').textContent = s.footerBottom || '비정기 독립 웹진\nCopyright © 2026 Seulki Solène Woo. All rights reserved.';
+  const footPdf = document.getElementById('footPdfLink');
+  if (footPdf) footPdf.href = pdf;
+  document.getElementById('txt-footer-bottom').textContent = s.footerBottom || 'AI-assisted (Pickle · Claude) · Copyright © 2026 Seulki Solène Woo. All rights reserved.';
 }
 function renderAbout() {
   const s = data.site || {};
