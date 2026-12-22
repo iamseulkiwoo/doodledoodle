@@ -1,8 +1,8 @@
 {
-  "version": 3,
+  "version": 5,
   "updatedAt": "2026-12-22",
   "site": {
-    "brand": "‘doodle doodle’",
+    "brand": "doodle doodle",
     "title": "두드리기",
     "introLines": "우리는 음악을 감상합니다\n우리는 음악을 기록합니다\n우리는 음악을 낙서합니다",
     "doodleNote": "‘Doodle’ → “두드리기”",
@@ -10,7 +10,7 @@
     "defaultPdf": "note.pdf",
     "contribMail": "iamseulkiwoo@gmail.com",
     "subscribeEndpoint": "",
-    "footerBottom": "비정기 독립 출판 웹진 · u-nha.blogspot.com\nCopyright © 2026 Seulki Solène Woo. All rights reserved.",
+    "footerBottom": "비정기 독립 웹진\nCopyright © 2026 Seulki Solène Woo. All rights reserved.",
     "topYoutube": "https://www.youtube.com/watch?v=Xm87illpTJw"
   },
   "sampleNote": {
@@ -82,5 +82,11 @@
     "도슨트",
     "인터뷰",
     "기고"
-  ]
+  ],
+  "about": {
+    "intent": "《두드리기》는 좋아하는 음반을 여러 번 들으며 감상, 제작 맥락, 시대적 공기를 한 장씩 기록하는 비정기 독립 웹진입니다.\n직접 디깅한 음반을 4컷 노트로 먼저 보존하고, 사료와 크레딧을 수집해 나만의 시선으로 엮습니다.",
+    "ai": "1차 디깅과 첫 감상은 온전히 사람의 몫으로 남깁니다.\nAI는 크레딧·기사 정리, 키워드 구조화, 교차검증 보조 도구로 활용해 기록의 깊이와 정확도를 높입니다.",
+    "major": "공공PR·문화·아카이빙 분야에 대한 관심과 맞닿아 있습니다.\n단순 소비가 아니라 작품을 관객 경험과 콘텐츠 맥락으로 읽고, 구조화해 발행하는 과정을 쌓아 갑니다."
+  },
+  "noteGallery": []
 }
