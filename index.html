@@ -7,7 +7,7 @@
 <meta name="description" content="비정기 독립 출판 웹진 《두드리기》 — 음악을 감상하고, 기록하고, 낙서합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -16,440 +16,510 @@
   --paper-line:#e6e1d9;
   --text:#1c1d1f;
   --sub:#5e6268;
-  --muted:#8d9198;
-  --accent:#7ca7b8;
-  --accent-soft:#c8dde5;
-  --accent-lighter:#e1eff4;
-  --accent-pale:#f0f6f8;
-  --border:#e4e6e8;
-  --ok:#27795b;
-  --warn:#9a6700;
-  --err:#b43c32;
-  --radius:2px;
-  --maxw:1040px;
+  --muted:#8f959c;
+  --accent:#7ea9b8;
+  --accent-soft:#eef5f7;
+  --accent-line:#c8dce3;
+  --ok:#1f7a53;
+  --err:#c0392b;
+  --serif:'Noto Serif KR',Georgia,serif;
+  --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
+  --latin:'IM Fell English',Georgia,serif;
+  --max:1060px;
 }
-html{font-size:16px;scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   background:var(--bg);
   color:var(--text);
-  font-family:'Noto Sans KR',sans-serif;
+  font-family:var(--sans);
   font-weight:300;
-  line-height:1.72;
-  -webkit-font-smoothing:antialiased;
+  line-height:1.7;
+  letter-spacing:-0.015em;
   overflow-x:hidden;
 }
-a{color:inherit}
-button,input,textarea,select{font-family:inherit;font-weight:inherit}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+img{display:block;max-width:100%}
 
-/* ── INTRO ── */
-#intro{
-  position:fixed;inset:0;background:#fff;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.9rem;
-  z-index:900;transition:opacity 0.65s ease;
-}
-#intro.hidden{opacity:0;pointer-events:none}
-#intro-title{
-  font-family:'Noto Serif KR',serif;
-  font-size:clamp(2.1rem,6vw,3.4rem);
-  font-weight:300;letter-spacing:0.22em;
-  cursor:pointer;user-select:none;background:none;border:none;color:var(--text);
-  transition:opacity 0.2s ease,transform 0.25s ease;
-}
-#intro-title:hover{opacity:0.6;transform:scale(0.985)}
-.intro-hint{
-  font-family:'IM Fell English',serif;font-style:italic;
-  font-size:0.85rem;color:var(--muted);letter-spacing:0.06em;
-}
-.doodle-pop{
-  position:fixed;font-family:'IM Fell English',serif;font-style:italic;
-  font-size:clamp(0.8rem,1.8vw,1.05rem);color:#4d6570;
-  opacity:0;transform:scale(0.45) rotate(-8deg);
-  transition:opacity 0.35s ease,transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
-  pointer-events:none;z-index:910;white-space:nowrap;
-}
-.doodle-pop.show{opacity:1;transform:scale(1) rotate(0deg)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+.view{display:none}
+.view.active{display:block}
 
-/* ── SHELL ── */
-#site{min-height:100vh;display:flex;flex-direction:column}
+/* ── HEADER ── */
 header{
   position:sticky;top:0;z-index:100;
-  background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);
-  border-bottom:0.5px solid var(--border);
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--paper-line);
 }
-.header-inner{
-  max-width:var(--maxw);margin:0 auto;
-  padding:1rem 1.5rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+.hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;min-height:64px;
 }
-.brand{display:flex;flex-direction:column;text-decoration:none;min-width:0}
-.brand-sub{
-  font-family:'IM Fell English',serif;font-style:italic;
-  font-size:0.72rem;color:var(--muted);line-height:1.1;letter-spacing:0.04em;
+.brand{display:flex;align-items:baseline;gap:0.55rem;min-width:0}
+.brand-en{
+  font-family:var(--latin);font-style:italic;font-size:1rem;
+  color:var(--accent);white-space:nowrap;
 }
-.brand-title{
-  font-family:'Noto Serif KR',serif;font-size:1.15rem;font-weight:400;
-  letter-spacing:0.16em;line-height:1.35;
+.brand-ko{
+  font-family:var(--serif);font-size:1.15rem;font-weight:500;
+  letter-spacing:0.06em;white-space:nowrap;
 }
-nav{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;justify-content:flex-end}
-nav a,nav button{
-  background:none;border:none;cursor:pointer;
-  font-size:0.78rem;color:var(--sub);text-decoration:none;
-  letter-spacing:0.04em;padding:0.25rem 0;transition:color 0.15s;
+nav{display:flex;align-items:center;gap:0.25rem;flex-wrap:nowrap}
+nav a{
+  padding:0.45rem 0.65rem;border-radius:8px;font-size:0.84rem;
+  color:var(--sub);transition:background .15s,color .15s;white-space:nowrap;
 }
-nav a:hover,nav button:hover{color:var(--text)}
-nav .nav-studio{
-  color:var(--muted);font-size:0.74rem;
-  border:0.5px solid var(--border);border-radius:999px;padding:0.22rem 0.7rem;
-}
-nav .nav-studio:hover{color:var(--text);border-color:var(--accent);background:var(--accent-pale)}
+nav a:hover{background:var(--paper);color:var(--text)}
 
-/* ── MAIN VIEWS ── */
-.view{display:none;flex:1}
-.view.active{display:block}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.5rem}
-
-/* ── HERO CAROUSEL ── */
-.hero{padding:3.2rem 0 2.6rem;text-align:center}
-.carousel-stage{
-  position:relative;max-width:860px;margin:0 auto;
-  height:310px;display:flex;align-items:center;justify-content:center;
-  touch-action:pan-y;user-select:none;
-}
-.slide-card{
-  position:absolute;width:210px;height:278px;
-  border-radius:var(--radius);overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:1.4rem;text-align:center;cursor:pointer;
-  box-shadow:0 12px 32px rgba(38,56,64,0.08);
-  transition:transform 0.45s cubic-bezier(0.22,1,0.36,1),opacity 0.4s ease,box-shadow 0.3s ease;
-  border:0.5px solid rgba(255,255,255,0.45);
-}
-.slide-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slide-card .sc-overlay{
-  position:relative;z-index:2;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,0.22);
-}
-.slide-card .sc-issue{
-  font-family:'IM Fell English',serif;font-style:italic;
-  font-size:0.75rem;letter-spacing:0.08em;opacity:0.9;margin-bottom:0.45rem;
-}
-.slide-card .sc-title{
-  font-family:'Noto Serif KR',serif;font-size:1.05rem;font-weight:400;line-height:1.45;
-}
-.slide-card[data-pos="0"]{z-index:5;transform:translateX(0) scale(1);opacity:1}
-.slide-card[data-pos="-1"]{z-index:4;transform:translateX(-195px) translateY(10px) scale(0.86);opacity:0.86}
-.slide-card[data-pos="1"]{z-index:4;transform:translateX(195px) translateY(10px) scale(0.86);opacity:0.86}
-.slide-card[data-pos="-2"]{z-index:3;transform:translateX(-345px) translateY(20px) scale(0.74);opacity:0.55}
-.slide-card[data-pos="2"]{z-index:3;transform:translateX(345px) translateY(20px) scale(0.74);opacity:0.55}
-.slide-card[data-pos="hidden"]{z-index:1;transform:scale(0.68);opacity:0;pointer-events:none}
-
-.car-nav{
-  position:absolute;top:50%;transform:translateY(-50%);z-index:10;
-  width:40px;height:40px;border-radius:999px;
-  border:0.5px solid var(--border);background:rgba(255,255,255,0.92);
-  color:var(--sub);cursor:pointer;display:flex;align-items:center;justify-content:center;
-  transition:all 0.15s;
-}
-.car-nav:hover{border-color:var(--accent);color:var(--text);background:#fff}
-.car-prev{left:0.5rem}
-.car-next{right:0.5rem}
-.car-nav.hide{opacity:0;pointer-events:none}
-
-.hero-meta{margin-top:1.5rem;display:flex;flex-direction:column;align-items:center;gap:0.75rem}
-.issue-pill{
-  display:inline-flex;align-items:center;gap:0.45rem;
-  border:0.5px solid var(--text);border-radius:999px;
-  padding:0.2rem 0.95rem;font-size:0.72rem;letter-spacing:0.08em;
-}
-.hero-title{font-family:'Noto Serif KR',serif;font-size:clamp(1.2rem,3vw,1.5rem);font-weight:400}
-.hero-summary{max-width:520px;font-size:0.86rem;color:var(--sub);line-height:1.75}
-.hero-actions{display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.25rem}
-
+/* ── BUTTONS ── */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:0.35rem;
-  padding:0.58rem 1.3rem;font-size:0.8rem;letter-spacing:0.03em;
-  border:0.5px solid var(--border);background:#fff;color:var(--text);
-  cursor:pointer;text-decoration:none;border-radius:var(--radius);
-  transition:background 0.15s,border-color 0.15s;
+  padding:0.52rem 0.95rem;border-radius:8px;border:1px solid var(--paper-line);
+  background:#fff;color:var(--text);font-size:0.83rem;font-weight:400;
+  cursor:pointer;transition:background .15s,border-color .15s,transform .1s;
+  white-space:nowrap;
 }
-.btn:hover{background:var(--accent-pale);border-color:var(--accent)}
-.btn-accent{background:var(--accent-lighter);border-color:var(--accent)}
-.btn-accent:hover{background:var(--accent-soft)}
-.btn-sm{padding:0.34rem 0.78rem;font-size:0.74rem}
-.btn-danger{color:var(--err);border-color:#e8c7c4}
-.btn-danger:hover{background:#fdf2f1;border-color:var(--err)}
+.btn:hover{background:var(--paper);border-color:#d2cbc0}
+.btn:active{transform:translateY(1px)}
+.btn-accent{background:var(--text);border-color:var(--text);color:#fff}
+.btn-accent:hover{background:#323539;border-color:#323539}
+.btn-danger{color:var(--err);border-color:#f0d2ce}
+.btn-danger:hover{background:#fdf2f0;border-color:#e5b5ae}
+.btn-sm{padding:0.36rem 0.72rem;font-size:0.78rem}
 
-/* ── SECTION BASE ── */
-.section{padding:4.2rem 0;border-top:0.5px solid var(--border)}
+/* ── TOP YOUTUBE PLAYLIST STRIP ── */
+.yt-strip{
+  padding:1.25rem 0 0.25rem;
+  background:var(--bg);
+}
+.yt-card{
+  background:var(--paper);
+  border:1px solid var(--paper-line);
+  border-radius:14px;
+  padding:0.75rem 0.9rem;
+}
+.yt-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:0.6rem;margin-bottom:0.55rem;
+}
+.yt-label{
+  font-family:var(--latin);font-style:italic;font-size:0.82rem;
+  color:var(--accent);letter-spacing:0.04em;
+}
+.yt-hint{font-size:0.74rem;color:var(--muted)}
+.yt-frame-wrap{
+  position:relative;width:100%;aspect-ratio:16 / 9;
+  max-height:360px;border-radius:10px;overflow:hidden;background:#000;
+}
+.yt-frame-wrap iframe{
+  display:block;width:100%;height:100%;border:0;
+}
+
+/* ── HERO (PINNED MAGAZINE BOOK COVER) ── */
+.hero{padding:2.2rem 0 2.6rem;border-bottom:1px solid var(--paper-line)}
+.hero-grid{
+  display:grid;grid-template-columns:280px 1fr;gap:2.8rem;align-items:center;
+}
+.book-wrap{
+  perspective:1100px;
+  cursor:pointer;
+  padding:0.5rem 0.5rem 0.5rem 0;
+}
+.book-3d{
+  position:relative;
+  width:100%;
+  aspect-ratio:3 / 4;
+  transform-style:preserve-3d;
+  transform:rotateY(0deg) rotateX(0deg);
+  transition:transform .48s cubic-bezier(.22,.78,.22,1), box-shadow .48s ease;
+  border-radius:2px 6px 6px 2px;
+  box-shadow:0 14px 30px rgba(28,29,31,0.12), 0 2px 6px rgba(28,29,31,0.06);
+  background:var(--accent-soft);
+}
+/* spine crease + glossy paper highlight */
+.book-3d::before{
+  content:'';position:absolute;top:0;left:0;bottom:0;width:18px;z-index:2;
+  pointer-events:none;border-radius:2px 0 0 2px;
+  background:linear-gradient(90deg,rgba(0,0,0,0.22) 0%,rgba(255,255,255,0.24) 28%,rgba(0,0,0,0.08) 42%,rgba(255,255,255,0.04) 70%,transparent 100%);
+  opacity:0;transition:opacity .45s ease;
+}
+/* right-side paper block thickness on hover */
+.book-3d::after{
+  content:'';position:absolute;top:3px;right:-10px;bottom:3px;width:10px;
+  pointer-events:none;border-radius:0 2px 2px 0;
+  background:repeating-linear-gradient(90deg,#f7f4ef 0px,#f7f4ef 2px,#e0dad0 2px,#e0dad0 3px);
+  box-shadow:inset -1px 0 2px rgba(0,0,0,0.12);
+  transform:rotateY(65deg);transform-origin:left center;
+  opacity:0;transition:opacity .45s ease;
+}
+.book-wrap:hover .book-3d{
+  transform:rotateY(-14deg) rotateX(3deg) translateY(-6px);
+  box-shadow:22px 26px 46px rgba(28,29,31,0.18), 4px 6px 12px rgba(28,29,31,0.08);
+}
+.book-wrap:hover .book-3d::before,
+.book-wrap:hover .book-3d::after{opacity:1}
+.book-cover-img{
+  width:100%;height:100%;object-fit:cover;
+  border-radius:2px 6px 6px 2px;
+  display:block;
+}
+.book-cover-blank{
+  width:100%;height:100%;border-radius:2px 6px 6px 2px;
+}
+
+.hero-info{min-width:0;cursor:pointer}
+.hero-kicker{
+  font-family:var(--latin);font-style:italic;font-size:0.86rem;
+  color:var(--accent);letter-spacing:0.04em;margin-bottom:0.45rem;
+}
+.hero-title{
+  font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.2rem);
+  font-weight:500;line-height:1.35;margin-bottom:0.65rem;
+  transition:opacity .15s;
+}
+.hero-info:hover .hero-title{opacity:0.72}
+.hero-summary{
+  font-size:0.95rem;color:var(--sub);max-width:48ch;line-height:1.8;
+  margin-bottom:1.1rem;
+}
+.hero-meta-row{
+  display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;
+  margin-bottom:0.6rem;
+}
+.meta-pill{
+  font-size:0.75rem;padding:0.2rem 0.58rem;border-radius:999px;
+  background:var(--paper);border:1px solid var(--paper-line);color:var(--sub);
+}
+.hero-subline{font-size:0.8rem;color:var(--muted)}
+.hero-switch{
+  display:flex;align-items:center;gap:0.4rem;margin-top:1.1rem;
+}
+.hero-dot{
+  width:8px;height:8px;border-radius:50%;border:0;padding:0;
+  background:var(--paper-line);cursor:pointer;transition:background .15s,width .15s;
+}
+.hero-dot.active{width:22px;border-radius:999px;background:var(--text)}
+
+/* ── SECTIONS ── */
+.section{padding:3.2rem 0;border-bottom:1px solid var(--paper-line)}
 .sec-head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;
-  margin-bottom:1.8rem;flex-wrap:wrap;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap;
 }
 .sec-kicker{
-  font-family:'IM Fell English',serif;font-style:italic;
-  font-size:0.82rem;color:var(--accent);letter-spacing:0.04em;
+  font-family:var(--latin);font-style:italic;font-size:0.82rem;
+  color:var(--accent);letter-spacing:0.04em;margin-bottom:0.15rem;
 }
-.sec-title{
-  font-family:'Noto Serif KR',serif;font-size:clamp(1.25rem,3vw,1.6rem);
-  font-weight:400;letter-spacing:0.06em;
-}
-.sec-desc{font-size:0.82rem;color:var(--muted)}
+.sec-title{font-family:var(--serif);font-size:1.35rem;font-weight:500}
+.sec-desc{font-size:0.83rem;color:var(--muted)}
 
 /* ── MANIFESTO ── */
-.manifesto{text-align:center}
-.intro-lines{
-  font-family:'Noto Serif KR',serif;
-  font-size:clamp(1.1rem,2.6vw,1.58rem);
-  font-weight:300;line-height:2.15;
+.manifesto{background:var(--paper)}
+.intro-lines p{
+  font-family:var(--serif);font-size:clamp(1.02rem,2.4vw,1.2rem);
+  font-weight:300;line-height:2.0;margin-bottom:0.15rem;
 }
 .doodle-arrow-note{
-  margin-top:1.3rem;display:inline-block;
-  font-family:'IM Fell English',serif;font-style:italic;
-  font-size:0.9rem;color:var(--muted);
-  position:relative;padding-left:2.4rem;
-}
-.doodle-arrow-note::before{
-  content:'';position:absolute;left:0;top:50%;
-  width:1.65rem;height:1rem;
-  border-left:1px solid #bbb;border-bottom:1px solid #bbb;
-  border-radius:0 0 0 6px;transform:translateY(-55%);
+  display:inline-block;margin:1.1rem 0 1.4rem;padding:0.35rem 0.7rem;
+  background:#fff;border:1px dashed var(--accent-line);border-radius:6px;
+  font-family:var(--serif);font-size:0.86rem;color:var(--sub);
 }
 .mission-text{
-  margin:2.4rem auto 0;max-width:560px;
-  font-size:clamp(0.92rem,2vw,1.08rem);line-height:2.05;color:var(--sub);
+  font-size:0.93rem;color:var(--sub);line-height:1.95;max-width:60ch;
 }
 
 /* ── 4-CUT NOTE ── */
 .note-card{
-  background:var(--paper);border:0.5px solid var(--paper-line);
-  padding:2rem;max-width:780px;margin:0 auto;position:relative;
+  background:var(--paper);border:1px solid var(--paper-line);
+  border-radius:14px;padding:1.35rem;
 }
-.note-label{
-  position:absolute;top:-0.65rem;left:1.25rem;
-  background:var(--paper);padding:0 0.5rem;
-  font-family:'IM Fell English',serif;font-style:italic;
-  font-size:0.74rem;color:var(--muted);
+.note-card-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;
+  padding-bottom:0.7rem;border-bottom:1px solid var(--paper-line);
 }
-.note-head{display:flex;align-items:baseline;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.25rem}
-.note-title{font-family:'Noto Serif KR',serif;font-size:1.05rem;font-weight:400}
-.note-sub{font-size:0.76rem;color:var(--muted)}
-.cuts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.85rem}
+.note-album{font-family:var(--serif);font-size:1.05rem;font-weight:500}
+.note-meta{font-size:0.78rem;color:var(--muted)}
+.cuts{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem}
 .cut{
-  background:#fff;border:0.5px solid var(--paper-line);
-  padding:1.05rem 1.1rem;min-height:112px;display:flex;flex-direction:column;gap:0.4rem;
+  background:#fff;border:1px solid var(--paper-line);border-radius:10px;
+  padding:0.95rem 0.9rem;min-height:112px;display:flex;flex-direction:column;gap:0.4rem;
 }
-.cut.blank{
-  background:transparent;border-style:dashed;border-color:#cfc7bc;
-  justify-content:center;align-items:center;text-align:center;color:var(--muted);
+.cut.empty{
+  border-style:dashed;border-color:var(--accent-line);background:var(--accent-soft);
 }
-.cut-num{font-size:0.68rem;letter-spacing:0.06em;color:var(--accent);font-weight:500}
-.cut-text{font-size:0.81rem;color:var(--sub);line-height:1.72}
-.note-lyric{
-  margin-top:1.1rem;padding-top:0.9rem;border-top:0.5px solid var(--paper-line);
-  font-family:'Noto Serif KR',serif;font-size:0.84rem;color:var(--sub);
-  display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;
+.cut-num{
+  font-family:var(--latin);font-style:italic;font-size:0.78rem;color:var(--accent);
 }
+.cut-text{font-size:0.84rem;line-height:1.65;color:var(--text)}
+.cut.empty .cut-text{color:var(--sub);font-style:italic}
 
-/* ── ARCHIVE ── */
-.archive-tools{display:flex;align-items:center;justify-content:space-between;gap:0.8rem;flex-wrap:wrap;margin-bottom:1.4rem}
+/* ── ARCHIVE (VERTICAL 3:4 COVERS · NO TEXT ON COVER) ── */
+.archive-tools{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:0.85rem;margin-bottom:1.5rem;flex-wrap:wrap;
+}
 .chip-row{display:flex;gap:0.4rem;flex-wrap:wrap}
 .chip{
-  border:0.5px solid var(--border);background:#fff;color:var(--sub);
-  border-radius:999px;padding:0.28rem 0.85rem;font-size:0.74rem;cursor:pointer;
-  transition:all 0.15s;
+  padding:0.35rem 0.8rem;border-radius:999px;border:1px solid var(--paper-line);
+  background:#fff;font-size:0.8rem;color:var(--sub);cursor:pointer;
+  transition:all .15s;
 }
-.chip.active,.chip:hover{background:var(--accent-pale);border-color:var(--accent);color:var(--text)}
+.chip:hover{border-color:#ccc5b9;color:var(--text)}
+.chip.active{background:var(--text);border-color:var(--text);color:#fff}
 .search-input{
-  padding:0.38rem 0.85rem;border:0.5px solid var(--border);
-  border-radius:999px;font-size:0.78rem;width:210px;outline:none;background:#fff;
+  padding:0.42rem 0.8rem;border-radius:8px;border:1px solid var(--paper-line);
+  background:var(--paper);font-size:0.82rem;min-width:210px;
 }
-.search-input:focus{border-color:var(--accent)}
-.archive-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem}
-.issue-card{
-  border:0.5px solid var(--border);background:#fff;display:flex;flex-direction:column;
-  cursor:pointer;transition:transform 0.2s ease,border-color 0.2s ease;overflow:hidden;
+.search-input:focus{outline:none;border-color:var(--accent);background:#fff}
+
+.archive-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 1.25rem;
 }
-.issue-card:hover{transform:translateY(-2px);border-color:var(--accent)}
-.ic-cover{
-  height:164px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:1rem;position:relative;color:#fff;text-align:center;
+.card{cursor:pointer;min-width:0}
+.card-cover-box{
+  position:relative;width:100%;aspect-ratio:3 / 4;
+  border-radius:4px 6px 6px 4px;overflow:hidden;
+  border:1px solid var(--paper-line);
+  background:var(--accent-soft);
+  margin-bottom:0.7rem;
+  box-shadow:0 4px 12px rgba(28,29,31,0.06);
+  transition:transform .28s ease, box-shadow .28s ease;
 }
-.ic-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ic-cover span{position:relative;z-index:2;font-family:'IM Fell English',serif;font-style:italic;font-size:0.8rem;text-shadow:0 1px 8px rgba(0,0,0,0.2)}
-.ic-body{padding:1.1rem;display:flex;flex-direction:column;gap:0.45rem;flex:1}
-.ic-top{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;font-size:0.7rem;color:var(--muted)}
-.ic-cat{color:var(--accent);font-weight:500}
-.ic-title{font-family:'Noto Serif KR',serif;font-size:1rem;font-weight:400;line-height:1.45}
-.ic-sum{font-size:0.79rem;color:var(--sub);line-height:1.65;flex:1}
-.ic-tags{display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:0.2rem}
-.tag{font-size:0.68rem;color:var(--muted);background:var(--accent-pale);padding:0.12rem 0.5rem;border-radius:999px}
+.card:hover .card-cover-box{
+  transform:translateY(-4px);
+  box-shadow:0 12px 26px rgba(28,29,31,0.12);
+}
+.card-cover-box img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:0 0.1rem}
+.card-kicker{
+  display:flex;align-items:center;justify-content:space-between;gap:0.4rem;
+  font-size:0.73rem;color:var(--muted);margin-bottom:0.2rem;
+}
+.card-cat{color:var(--accent);font-weight:500}
+.card-title{
+  font-family:var(--serif);font-size:0.98rem;font-weight:500;
+  line-height:1.42;margin-bottom:0.35rem;
+  transition:opacity .15s;
+}
+.card:hover .card-title{opacity:0.7}
+.card-artists{display:flex;gap:0.28rem;flex-wrap:wrap}
+.artist-chip{
+  font-size:0.71rem;color:var(--sub);background:var(--paper);
+  padding:0.12rem 0.45rem;border-radius:4px;
+}
 .empty-box{
-  border:0.5px dashed var(--border);padding:2.8rem 1rem;text-align:center;
-  color:var(--muted);font-size:0.84rem;
+  grid-column:1/-1;text-align:center;padding:3rem 1rem;
+  border:1px dashed var(--paper-line);border-radius:12px;
+  color:var(--muted);font-size:0.88rem;
 }
 
-/* ── PARALLEL LINES ── */
-.parallel-list{display:flex;flex-direction:column;gap:0.9rem}
-.pl-row{
-  border:0.5px solid var(--border);background:var(--paper);
-  padding:1.35rem 1.45rem;display:grid;grid-template-columns:120px 1fr;gap:1.1rem;align-items:start;
-}
-.pl-era{
-  font-family:'IM Fell English',serif;font-style:italic;
-  font-size:1rem;color:var(--accent);line-height:1.25;
-}
-.pl-theme{font-family:'Noto Serif KR',serif;font-size:0.98rem;font-weight:400;margin-bottom:0.35rem}
-.pl-note{font-size:0.8rem;color:var(--sub);margin-bottom:0.75rem;line-height:1.7}
-.pl-cols{display:grid;grid-template-columns:1fr 1fr;gap:0.7rem}
-.pl-col{background:#fff;border:0.5px solid var(--paper-line);padding:0.75rem 0.9rem}
-.pl-col-label{font-size:0.66rem;letter-spacing:0.08em;color:var(--muted);margin-bottom:0.25rem}
-.pl-col-val{font-size:0.79rem;color:var(--text);line-height:1.55}
-
-/* ── FOOTER / SUBSCRIBE ── */
-footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
-.sub-box{
-  background:var(--accent-pale);border:0.5px solid var(--accent-soft);
-  padding:2.3rem 1.5rem;text-align:center;
-}
-.sub-title{font-family:'Noto Serif KR',serif;font-size:1.12rem;font-weight:400;letter-spacing:0.08em}
-.sub-sub{font-size:0.8rem;color:var(--sub);margin:0.4rem 0 1.25rem}
-.sub-form{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap}
-.sub-form input{
-  padding:0.58rem 0.95rem;border:0.5px solid var(--border);background:#fff;
-  font-size:0.82rem;width:min(280px,100%);outline:none;border-radius:var(--radius);
-}
-.sub-form input:focus{border-color:var(--accent)}
-.sub-hint{font-size:0.72rem;color:var(--muted);margin-top:0.75rem}
+/* ── FOOTER (CLEAN · NO SUBSCRIBE · NO FREE SUBMISSION TEXT) ── */
+footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
 .footer-links{
-  margin-top:1.8rem;display:flex;align-items:center;justify-content:center;gap:1.2rem;flex-wrap:wrap;
-  font-size:0.78rem;color:var(--sub);
+  display:flex;justify-content:center;gap:0.9rem;flex-wrap:wrap;
+  font-size:0.82rem;color:var(--sub);
 }
+.footer-links a{text-decoration:underline;text-underline-offset:3px}
 .footer-bottom{
-  margin-top:1.8rem;text-align:center;font-size:0.72rem;color:var(--muted);line-height:1.85;
+  text-align:center;font-size:0.73rem;color:var(--muted);
+  margin-top:0.85rem;user-select:none;cursor:default;
 }
 
-/* ── READER MODAL ── */
-#modal-overlay{
-  display:none;position:fixed;inset:0;background:rgba(20,28,32,0.48);
-  z-index:500;padding:1.2rem;overflow-y:auto;align-items:flex-start;justify-content:center;
-}
-#modal-overlay.open{display:flex}
-.modal-box{
-  background:#fff;width:100%;max-width:680px;margin:2rem auto;
-  padding:2.2rem 2rem;position:relative;border-radius:var(--radius);
-  box-shadow:0 24px 60px rgba(0,0,0,0.18);
-}
-.modal-close{
-  position:absolute;top:1.1rem;right:1.1rem;width:36px;height:36px;
-  border:0.5px solid var(--border);background:#fff;border-radius:999px;
-  cursor:pointer;font-size:0.95rem;color:var(--sub);
-}
-.modal-close:hover{border-color:var(--text);color:var(--text)}
-.m-badge{font-family:'IM Fell English',serif;font-style:italic;font-size:0.82rem;color:var(--accent)}
-.m-title{font-family:'Noto Serif KR',serif;font-size:clamp(1.25rem,3.5vw,1.65rem);font-weight:400;margin:0.3rem 0 0.5rem}
-.m-meta{font-size:0.78rem;color:var(--muted);margin-bottom:1.4rem}
-.m-cover{width:100%;max-height:280px;object-fit:cover;margin-bottom:1.4rem;border-radius:var(--radius)}
-.m-essay{font-size:0.9rem;color:var(--text);line-height:1.95;white-space:pre-line;margin-bottom:1.5rem}
-.m-credits{
-  background:var(--paper);border:0.5px solid var(--paper-line);padding:1rem 1.2rem;
-  display:flex;flex-direction:column;gap:0.45rem;margin-bottom:1.4rem;font-size:0.78rem;
-}
-.m-credit-row{display:flex;gap:1rem}
-.m-credit-row strong{min-width:68px;color:var(--muted);font-weight:400}
-.m-actions{display:flex;gap:0.6rem;flex-wrap:wrap;padding-top:0.8rem;border-top:0.5px solid var(--border)}
-
-/* ── STUDIO (ZERO-TOKEN LOCAL EDITOR) ── */
-.studio-wrap{padding:2.4rem 0 4rem}
-.studio-banner{
-  background:#fff8e6;border:0.5px solid #e6cfa0;padding:1rem 1.2rem;
-  font-size:0.8rem;color:#6e5010;line-height:1.7;margin-bottom:1.6rem;
-}
+/* ── STUDIO VIEW ── */
+.studio-wrap{padding:2rem 0 4rem}
 .studio-head{
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
-  padding-bottom:1rem;border-bottom:0.5px solid var(--border);margin-bottom:1.4rem;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;padding-bottom:1.1rem;
+  border-bottom:1px solid var(--paper-line);margin-bottom:1.3rem;
 }
-.studio-tabs{display:flex;gap:0.4rem;border-bottom:0.5px solid var(--border);margin-bottom:1.6rem;flex-wrap:wrap}
+.studio-note{
+  background:var(--accent-soft);border:1px solid var(--accent-line);
+  border-radius:10px;padding:0.85rem 1rem;font-size:0.82rem;
+  color:var(--sub);line-height:1.7;margin-bottom:1.3rem;
+}
+.studio-note strong{color:var(--text);font-weight:500}
+.studio-tabs{
+  display:flex;gap:0.4rem;border-bottom:1px solid var(--paper-line);
+  margin-bottom:1.4rem;overflow-x:auto;
+}
 .s-tab{
-  padding:0.58rem 1.1rem;background:none;border:none;border-bottom:2px solid transparent;
-  margin-bottom:-0.5px;font-size:0.8rem;color:var(--muted);cursor:pointer;
+  padding:0.55rem 0.9rem;background:none;border:0;
+  border-bottom:2px solid transparent;font-size:0.85rem;color:var(--sub);
+  cursor:pointer;white-space:nowrap;
 }
-.s-tab.active{color:var(--text);border-bottom-color:var(--text)}
+.s-tab.active{color:var(--text);border-bottom-color:var(--text);font-weight:500}
 .s-panel{display:none}
 .s-panel.active{display:block}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.85rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem}
 .field{display:flex;flex-direction:column;gap:0.32rem}
-.field.full{grid-column:1 / -1}
-.field label{font-size:0.74rem;color:var(--sub)}
+.field.full{grid-column:1/-1}
+.field label{font-size:0.78rem;color:var(--sub);font-weight:400}
 .field input,.field textarea,.field select{
-  padding:0.52rem 0.72rem;border:0.5px solid var(--border);border-radius:var(--radius);
-  font-size:0.82rem;background:#fff;outline:none;width:100%;
+  padding:0.56rem 0.75rem;border:1px solid var(--paper-line);
+  border-radius:8px;background:#fff;font-size:0.86rem;line-height:1.5;
 }
-.field input:focus,.field textarea:focus{border-color:var(--accent)}
-.field textarea{min-height:92px;resize:vertical;line-height:1.65}
-.s-list{display:flex;flex-direction:column;gap:0.65rem;margin-top:1.4rem}
+.field textarea{resize:vertical;min-height:92px}
+.field input:focus,.field textarea:focus,.field select:focus{
+  outline:none;border-color:var(--accent);
+}
+.upload-box{
+  display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;
+  padding:0.65rem 0.75rem;border:1px dashed var(--accent-line);
+  border-radius:8px;background:var(--paper);
+}
+.upload-preview{
+  width:48px;height:64px;border-radius:4px;object-fit:cover;
+  border:1px solid var(--paper-line);background:#fff;flex-shrink:0;
+}
+.check-line{
+  display:inline-flex;align-items:center;gap:0.45rem;
+  font-size:0.84rem;color:var(--text);cursor:pointer;padding-top:0.25rem;
+}
+.s-list{margin-top:1.8rem;border-top:1px solid var(--paper-line);padding-top:1.1rem}
 .s-row{
-  border:0.5px solid var(--border);padding:0.85rem 1rem;background:#fff;
-  display:flex;align-items:center;justify-content:space-between;gap:0.8rem;flex-wrap:wrap;
+  display:flex;align-items:center;justify-content:space-between;gap:0.8rem;
+  padding:0.78rem 0.9rem;border:1px solid var(--paper-line);
+  border-radius:10px;background:#fff;margin-bottom:0.55rem;flex-wrap:wrap;
 }
-.s-row-title{font-size:0.86rem;font-weight:400}
-.s-row-sub{font-size:0.73rem;color:var(--muted)}
+.s-row-title{font-family:var(--serif);font-size:0.93rem;font-weight:500}
+.s-row-sub{font-size:0.76rem;color:var(--muted)}
 .s-row-acts{display:flex;gap:0.35rem}
-
-#toast{
-  position:fixed;bottom:1.6rem;left:50%;transform:translateX(-50%) translateY(16px);
-  background:var(--text);color:#fff;padding:0.58rem 1.2rem;border-radius:999px;
-  font-size:0.78rem;opacity:0;pointer-events:none;transition:all 0.25s ease;z-index:1000;
+.cat-manage-row{
+  display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;
 }
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.cat-manage-row input{
+  flex:1;padding:0.48rem 0.7rem;border:1px solid var(--paper-line);
+  border-radius:8px;font-size:0.85rem;
+}
 
-@media(max-width:720px){
-  .header-inner{padding:0.85rem 1rem}
-  .carousel-stage{height:282px}
-  .slide-card{width:190px;height:252px}
-  .slide-card[data-pos="-1"]{transform:translateX(-115px) translateY(8px) scale(0.84);opacity:0.6}
-  .slide-card[data-pos="1"]{transform:translateX(115px) translateY(8px) scale(0.84);opacity:0.6}
-  .slide-card[data-pos="-2"],.slide-card[data-pos="2"]{opacity:0;pointer-events:none}
-  .cuts-grid,.pl-row,.pl-cols,.form-grid{grid-template-columns:1fr}
-  .note-card{padding:1.5rem 1.15rem}
-  .modal-box{padding:1.7rem 1.25rem;margin:0.8rem auto}
+/* ── READER POPUP MODAL (YOUTUBE + INLINE PDF VIEWER) ── */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(20,21,23,0.62);backdrop-filter:blur(4px);
+  padding:1.25rem;overflow-y:auto;
+}
+.modal-bg.open{display:flex;align-items:flex-start;justify-content:center}
+.modal{
+  background:#fff;width:100%;max-width:860px;border-radius:16px;
+  overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.28);
+  margin:auto 0;
+}
+.modal-head{
+  padding:1.25rem 1.4rem;border-bottom:1px solid var(--paper-line);
+  display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;
+  background:var(--paper);
+}
+.modal-close{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--paper-line);
+  background:#fff;cursor:pointer;font-size:1.05rem;flex-shrink:0;
+}
+.modal-close:hover{background:var(--paper)}
+.modal-body{padding:1.5rem 1.4rem 1.8rem}
+.modal-yt-wrap{
+  position:relative;width:100%;aspect-ratio:16 / 9;
+  border-radius:10px;overflow:hidden;background:#000;margin-bottom:1.35rem;
+}
+.modal-yt-wrap iframe{width:100%;height:100%;border:0;display:block}
+.modal-meta-chips{
+  display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:1rem;
+}
+.modal-essay{
+  font-family:var(--serif);font-size:0.95rem;line-height:2.0;
+  white-space:pre-line;color:var(--text);margin-bottom:1.5rem;
+}
+.pdf-viewer-box{
+  border:1px solid var(--paper-line);border-radius:10px;overflow:hidden;
+  background:var(--paper);
+}
+.pdf-viewer-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.55rem 0.9rem;border-bottom:1px solid var(--paper-line);
+  font-size:0.78rem;color:var(--sub);
+}
+.pdf-viewer-bar a{text-decoration:underline;text-underline-offset:3px;color:var(--text)}
+.pdf-frame{width:100%;height:600px;border:0;display:block;background:#fff}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%) translateY(12px);
+  background:var(--text);color:#fff;padding:0.58rem 1.1rem;border-radius:999px;
+  font-size:0.82rem;opacity:0;pointer-events:none;transition:all .2s;z-index:300;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:220px 1fr;gap:1.8rem}
+  .archive-grid{grid-template-columns:repeat(3,1fr)}
+  .cuts{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .hdr{min-height:58px}
+  .brand-en{display:none}
+  nav a{padding:0.4rem 0.5rem;font-size:0.8rem}
+  .hero-grid{grid-template-columns:1fr;gap:1.3rem}
+  .book-wrap{max-width:240px;margin:0 auto}
+  .hero-info{text-align:center}
+  .hero-meta-row,.hero-switch{justify-content:center}
+  .archive-grid{grid-template-columns:repeat(2,1fr);gap:1.2rem 0.9rem}
+  .cuts{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .search-input{min-width:0;width:100%}
+  .pdf-frame{height:440px}
 }
 </style>
 </head>
 <body>
 
-<!-- INTRO -->
-<div id="intro">
-  <button id="intro-title" type="button" aria-label="두드리기 입장">두드리기</button>
-  <span class="intro-hint">tap to knock · doodle doodle</span>
-</div>
-
-<div id="site">
+  <!-- HEADER -->
   <header>
-    <div class="header-inner">
+    <div class="wrap hdr">
       <a class="brand" href="#top" onclick="showView('reader')">
-        <span class="brand-sub" id="hdr-brand">‘doodle doodle’</span>
-        <span class="brand-title" id="hdr-title">두드리기</span>
+        <span class="brand-en" id="hdr-brand">doodle doodle</span>
+        <span class="brand-ko" id="hdr-title">두드리기</span>
       </a>
       <nav>
         <a href="#archive" onclick="showView('reader')">아카이브</a>
         <a href="#note4" onclick="showView('reader')">4컷 노트</a>
         <a href="https://u-nha.blogspot.com" target="_blank" rel="noopener">u-nha</a>
-        <a href="#subscribe" onclick="showView('reader')">구독</a>
       </nav>
     </div>
   </header>
 
   <!-- READER VIEW -->
   <main class="view active" id="view-reader">
-    <section class="hero" id="top">
+    <!-- TOP YOUTUBE PLAYLIST PLAYER -->
+    <section class="yt-strip">
       <div class="wrap">
-        <div class="carousel-stage" id="carouselStage">
-          <button class="car-nav car-prev" id="carPrev" type="button" onclick="moveSlide(-1)" aria-label="이전 호수">←</button>
-          <button class="car-nav car-next" id="carNext" type="button" onclick="moveSlide(1)" aria-label="다음 호수">→</button>
+        <div class="yt-card">
+          <div class="yt-top">
+            <span class="yt-label">now playing · playlist</span>
+            <span class="yt-hint">재생 버튼 한 번으로 전체 듣기</span>
+          </div>
+          <div class="yt-frame-wrap">
+            <iframe
+              id="topYtFrame"
+              src="https://www.youtube.com/embed/Xm87illpTJw"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+              title="YouTube Playlist"></iframe>
+          </div>
         </div>
-        <div class="hero-meta" id="heroMeta"></div>
       </div>
     </section>
 
+    <!-- PINNED MAGAZINE HERO (3:4 BOOK MOCKUP ON HOVER) -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-grid" id="heroGrid"></div>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
     <section class="section manifesto">
       <div class="wrap">
         <div class="intro-lines" id="txt-intro-lines"></div>
@@ -458,6 +528,7 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
       </div>
     </section>
 
+    <!-- 4-CUT NOTE -->
     <section class="section" id="note4">
       <div class="wrap">
         <div class="sec-head">
@@ -465,13 +536,14 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
             <div class="sec-kicker">4-cut listening note</div>
             <h2 class="sec-title">4컷 음악감상노트</h2>
           </div>
-          <a class="btn btn-accent btn-sm" id="btn-top-pdf" href="note.pdf" target="_blank" rel="noopener">PDF 양식 내려받기</a>
+          <a class="btn btn-sm" id="btn-top-pdf" href="note.pdf" target="_blank" rel="noopener">양식 PDF 보기</a>
         </div>
         <div class="note-card" id="sampleNoteCard"></div>
       </div>
     </section>
 
-    <section class="section" id="archive">
+    <!-- ARCHIVE (BOARD / VERTICAL COVERS) -->
+    <section class="section" id="archive" style="border-bottom:0">
       <div class="wrap">
         <div class="sec-head">
           <div>
@@ -488,30 +560,20 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
       </div>
     </section>
 
-    <footer id="subscribe">
+    <!-- CLEAN FOOTER -->
+    <footer>
       <div class="wrap">
-        <div class="sub-box">
-          <h3 class="sub-title" id="txt-sub-title"></h3>
-          <p class="sub-sub" id="txt-sub-sub"></p>
-          <form class="sub-form" onsubmit="handleSubscribe(event)">
-            <input type="email" id="subEmail" placeholder="이메일 주소 입력" required>
-            <button class="btn btn-accent" type="submit">구독 신청</button>
-          </form>
-          <p class="sub-hint" id="subHint"></p>
-        </div>
         <div class="footer-links">
           <a href="https://u-nha.blogspot.com" target="_blank" rel="noopener">u-nha 블로그</a>
           <span>·</span>
           <a id="footPdfLink" href="note.pdf" target="_blank" rel="noopener">청음노트 PDF</a>
-          <span>·</span>
-          <span>자유 기고 : <a id="footMailLink" href="mailto:iamseulkiwoo@gmail.com">iamseulkiwoo@gmail.com</a></span>
         </div>
         <div class="footer-bottom" id="txt-footer-bottom" onclick="handleSecretTap()" title=""></div>
       </div>
     </footer>
   </main>
 
-  <!-- STUDIO VIEW (ZERO-TOKEN LOCAL EDITOR) -->
+  <!-- STUDIO VIEW (HIDDEN: #studio or 5x tap copyright) -->
   <main class="view" id="view-studio">
     <div class="wrap studio-wrap">
       <div class="studio-head">
@@ -519,52 +581,83 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
           <div class="sec-kicker">editor studio · no token needed</div>
           <h2 class="sec-title">《두드리기》 편집실</h2>
         </div>
-        <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
-          <button class="btn btn-sm" type="button" onclick="triggerImport()">data.json 불러오기</button>
-          <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importDataJson(event)">
-          <button class="btn btn-accent btn-sm" type="button" onclick="downloadDataJson()">data.json 내려받기</button>
-          <button class="btn btn-sm" type="button" onclick="showView('reader')">← 독자 화면</button>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+          <button class="btn btn-sm" type="button" onclick="triggerImportJson()">data.json 불러오기</button>
+          <button class="btn btn-accent btn-sm" type="button" onclick="exportJson()">data.json 내려받기</button>
+          <button class="btn btn-sm" type="button" onclick="showView('reader')">사이트 보기</button>
         </div>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" style="display:none" onchange="importJsonFile(event)">
       </div>
 
-      <div class="studio-banner">
-        <strong>보안 &amp; 영구 반영 방식:</strong> 비밀번호·GitHub 토큰 없이 이 브라우저 안에서만 안전하게 편집합니다.<br>
-        수정 후 오른쪽 위 <strong>[data.json 내려받기]</strong> → GitHub 저장소(<code>iamseulkiwoo/doodledoodle</code>)에 덮어쓰기 업로드하면 모든 방문자에게 즉시 반영됩니다.
+      <div class="studio-note">
+        <strong>간단 발행법:</strong> ① 표지 이미지는 압축해서 <code>data.json</code>에 바로 저장돼요. ② PDF를 선택하면 미리보기와 경로(<code>pdfs/파일명.pdf</code>)가 자동 세팅돼요. ③ 수정이 끝나면 <strong><code>data.json 내려받기</code></strong> → GitHub 레포에 덮어쓰기(새 PDF가 있으면 <code>pdfs/</code> 폴더에 함께 올리기) → Commit &amp; Push 하면 끝!
       </div>
 
       <div class="studio-tabs">
-        <button class="s-tab active" type="button" onclick="switchStudioTab('issues', this)">발행물 관리</button>
-        <button class="s-tab" type="button" onclick="switchStudioTab('site', this)">홈 문구 · 설정</button>
+        <button class="s-tab active" type="button" onclick="switchStudioTab('issues', this)">게시판 · 발행물 관리</button>
+        <button class="s-tab" type="button" onclick="switchStudioTab('cats', this)">카테고리 관리</button>
+        <button class="s-tab" type="button" onclick="switchStudioTab('site', this)">홈 문구 · 플레이리스트</button>
       </div>
 
       <!-- TAB: ISSUES -->
       <section class="s-panel active" id="st-issues">
         <form class="form-grid" onsubmit="saveIssueForm(event)">
           <input type="hidden" id="f-id">
-          <div class="field"><label>호수 *</label><input id="f-issue" required placeholder="Vol. 01 · 창간호"></div>
-          <div class="field"><label>카테고리 *</label>
-            <select id="f-cat">
-              <option value="음감노트">음감노트</option>
-              <option value="도슨트">도슨트</option>
-              <option value="인터뷰">인터뷰</option>
-              <option value="기고">기고</option>
-            </select>
-          </div>
-          <div class="field full"><label>제목 *</label><input id="f-title" required placeholder="예: 1999–2004, 도시의 밤을 녹음한 방들"></div>
+          <div class="field"><label>호수 / 번호 *</label><input id="f-issue" required placeholder="Vol. 01 · EP.01"></div>
+          <div class="field"><label>카테고리 *</label><select id="f-cat"></select></div>
+          <div class="field full"><label>제목 *</label><input id="f-title" required placeholder="예: 1. 오늘은 무표정을 택했네"></div>
           <div class="field"><label>발행일</label><input id="f-date" type="date"></div>
-          <div class="field"><label>표지 색상 (이미지 없을 때)</label><input id="f-tone" type="color" value="#b0cdd8"></div>
-          <div class="field"><label>표지 이미지 URL (선택)</label><input id="f-cover" placeholder="예: covers/vol01.jpg 또는 https://..."></div>
-          <div class="field"><label>PDF 파일명/링크 (비우면 기본 note.pdf)</label><input id="f-pdf" placeholder="예: vol01.pdf 또는 Google Drive 링크"></div>
-          <div class="field"><label>태그 (쉼표로 구분)</label><input id="f-tags" placeholder="이소라, 네오소울, 2000s"></div>
-          <div class="field"><label>주요 아티스트 / 메타</label><input id="f-meta" placeholder="예: 이소라 · D'Angelo · KIRINJI"></div>
-          <div class="field full"><label>한 줄 소개</label><input id="f-summary" placeholder="카드에 보일 1~2줄 요약"></div>
-          <div class="field full"><label>본문 (줄바꿈 유지)</label><textarea id="f-essay" rows="6" placeholder="독자가 리더 모달에서 읽을 본문"></textarea></div>
+          <div class="field"><label>표지 배경색 (이미지 없을 때)</label><input id="f-tone" type="color" value="#b0cdd8"></div>
+
+          <div class="field full">
+            <label>표지 이미지 직접 업로드 (세로 3:4 잡지 비율 추천 · 텍스트 없는 이미지!)</label>
+            <div class="upload-box">
+              <img class="upload-preview" id="coverPreview" alt="" style="display:none">
+              <input type="file" id="f-cover-file" accept="image/*" onchange="handleCoverUpload(event)">
+              <input type="text" id="f-cover" placeholder="또는 이미지 URL/경로 (예: covers/vol01.jpg)" style="flex:1;min-width:180px">
+              <button class="btn btn-sm" type="button" onclick="clearCover()">표지 비우기</button>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>PDF 파일 선택 (다운로드 없이 팝업 내장 뷰어로 표시)</label>
+            <div class="upload-box">
+              <input type="file" id="f-pdf-file" accept=".pdf,application/pdf" onchange="handlePdfPick(event)">
+              <input type="text" id="f-pdf" placeholder="예: pdfs/ep01.pdf 또는 note.pdf" style="flex:1;min-width:180px">
+            </div>
+            <span class="sec-desc" id="pdfPickHint">실사이트 반영 시 선택한 PDF 파일을 GitHub 레포의 <code>pdfs/</code> 폴더에 같은 이름으로 올려 주세요.</span>
+          </div>
+
+          <div class="field full">
+            <label>YouTube Full Album 영상 링크 (선택 · 팝업에서 바로 재생)</label>
+            <input id="f-youtube" placeholder="예: https://www.youtube.com/watch?v=... 또는 youtu.be/...">
+          </div>
+
+          <div class="field"><label>주요 아티스트 / 메타 (쉼표 , 로 구분)</label><input id="f-meta" placeholder="예: SUMIN, SLOM, 이소라"></div>
+          <div class="field"><label>태그 (쉼표 , 로 구분)</label><input id="f-tags" placeholder="예: DinnerMode, 음감노트, 2026"></div>
+          <div class="field full"><label>한 줄 소개</label><input id="f-summary" placeholder="상단 고정 영역이나 목록에 짧게 보일 설명"></div>
+          <div class="field full"><label>본문 메모 (선택 · 줄바꿈 유지)</label><textarea id="f-essay" rows="5" placeholder="PDF 외에 팝업에서 같이 보여줄 짧은 서문/글"></textarea></div>
+          <div class="field full">
+            <label class="check-line"><input type="checkbox" id="f-pinned"> 최상단 고정 포스트(책 목업)로 올리기</label>
+          </div>
           <div class="field full" style="flex-direction:row;gap:0.5rem;flex-wrap:wrap">
             <button class="btn btn-accent" type="submit" id="f-submit">발행물 저장</button>
-            <button class="btn" type="button" onclick="resetIssueForm()">새로 쓰기</button>
+            <button class="btn" type="button" onclick="resetIssueForm()">새 글 작성</button>
           </div>
         </form>
         <div class="s-list" id="st-issue-list"></div>
+      </section>
+
+      <!-- TAB: CATEGORIES -->
+      <section class="s-panel" id="st-cats">
+        <div class="studio-note" style="margin-bottom:1rem">
+          카테고리 이름을 바꾸면 해당 카테고리에 속한 발행물 이름도 자동으로 함께 바뀌어요!
+        </div>
+        <div id="catManageList"></div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.8rem">
+          <input id="newCatInput" placeholder="새 카테고리 이름 (예: 에세이, 콘서트)" style="flex:1;padding:0.5rem 0.75rem;border:1px solid var(--paper-line);border-radius:8px;font-size:0.85rem">
+          <button class="btn btn-accent" type="button" onclick="addCategory()">추가</button>
+        </div>
       </section>
 
       <!-- TAB: SITE SETTINGS -->
@@ -572,369 +665,151 @@ footer{border-top:0.5px solid var(--border);padding:3.4rem 0 2.6rem}
         <form class="form-grid" onsubmit="saveSiteForm(event)">
           <div class="field"><label>영문 서브 타이틀</label><input id="s-brand"></div>
           <div class="field"><label>한글 타이틀</label><input id="s-title"></div>
-          <div class="field full"><label>상단 소개 문구 (엔터로 줄바꿈)</label><textarea id="s-intro" rows="3"></textarea></div>
-          <div class="field"><label>Doodle 화살표 메모</label><input id="s-doodle"></div>
-          <div class="field"><label>기본 청음노트 PDF 경로</label><input id="s-pdf" placeholder="note.pdf"></div>
-          <div class="field full"><label>미션 텍스트 (엔터로 줄바꿈)</label><textarea id="s-mission" rows="3"></textarea></div>
-          <div class="field"><label>자유 기고 이메일</label><input id="s-mail" type="email"></div>
-          <div class="field"><label>구독 접수 URL (Formspree 등, 선택)</label><input id="s-suburl" placeholder="비우면 기본 메일 앱(mailto)으로 연결"></div>
-          <div class="field"><label>구독 제목</label><input id="s-subtitle"></div>
-          <div class="field"><label>구독 부제</label><input id="s-subsub"></div>
-          <div class="field full"><label>푸터 문구 (엔터로 줄바꿈)</label><textarea id="s-footer" rows="2"></textarea></div>
-          <div class="field full" style="flex-direction:row;gap:0.5rem;flex-wrap:wrap">
-            <button class="btn btn-accent" type="submit">설정 반영</button>
-            <button class="btn btn-danger" type="button" onclick="resetDraftToPublished()">임시 변경 버리고 원본 다시 읽기</button>
-          </div>
+          <div class="field full"><label>최상단 YouTube 플레이리스트 링크</label><input id="s-top-yt" placeholder="https://www.youtube.com/watch?v=Xm87illpTJw"></div>
+          <div class="field full"><label>메인 인트로 문장 (줄당 1문장)</label><textarea id="s-intro" rows="3"></textarea></div>
+          <div class="field full"><label>중간 짧은 메모</label><input id="s-doodle"></div>
+          <div class="field full"><label>소개 문단</label><textarea id="s-mission" rows="3"></textarea></div>
+          <div class="field"><label>기본 PDF 경로</label><input id="s-pdf" placeholder="note.pdf"></div>
+          <div class="field"><label>푸터 카피라이트 (5번 클릭 = 편집실)</label><input id="s-footer"></div>
+          <div class="field full"><button class="btn btn-accent" type="submit">홈 문구 저장</button></div>
         </form>
       </section>
     </div>
   </main>
-</div>
 
-<!-- ISSUE READER MODAL -->
-<div id="modal-overlay" onclick="if(event.target===this)closeModal()">
-  <div class="modal-box" role="dialog" aria-modal="true">
-    <button class="modal-close" type="button" onclick="closeModal()" aria-label="닫기">✕</button>
-    <div id="modalContent"></div>
+  <!-- READER POPUP MODAL -->
+  <div class="modal-bg" id="readerModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="sec-kicker" id="m-kicker"></div>
+          <h3 class="sec-title" id="m-title" style="margin-top:0.15rem"></h3>
+          <div class="sec-desc" id="m-date" style="margin-top:0.2rem"></div>
+        </div>
+        <button class="modal-close" type="button" onclick="closeModal()" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-yt-wrap" id="m-yt-wrap" style="display:none"></div>
+        <div class="modal-meta-chips" id="m-meta-chips"></div>
+        <div class="modal-essay" id="m-essay" style="display:none"></div>
+        <div class="pdf-viewer-box" id="m-pdf-box">
+          <div class="pdf-viewer-bar">
+            <span>PDF 미리보기</span>
+            <a id="m-pdf-open" href="note.pdf" target="_blank" rel="noopener">새 탭으로 크게 보기 ↗</a>
+          </div>
+          <iframe class="pdf-frame" id="m-pdf-frame" title="PDF Viewer"></iframe>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
 
-<div id="toast"></div>
+  <div class="toast" id="toast"></div>
 
 <script>
-'use strict';
+const DEFAULT_TOP_YT = 'https://www.youtube.com/watch?v=Xm87illpTJw';
 
-const DRAFT_KEY = 'doodledoodle_v2_draft';
-const INTRO_SEEN_KEY = 'doodledoodle_intro_seen';
-
-const FALLBACK_DATA = {
-  version: 2,
+const DEFAULT_DATA = {
+  version: 3,
   site: {
-    brand: '‘doodle doodle’',
+    brand: 'doodle doodle',
     title: '두드리기',
-    introLines: '우리는 음악을 감상합니다\n우리는 음악을 기록합니다\n우리는 음악을 낙서합니다',
-    doodleNote: '‘Doodle’ → “두드리기”',
-    mission: '비정기 독립 출판물 《두드리기》는\n음악을 감상하고 기록하며\n일상과 연결 짓습니다',
-    defaultPdf: 'note.pdf',
-    contribMail: 'iamseulkiwoo@gmail.com',
-    subTitle: '《두드리기》 무료 구독 신청',
-    subSub: '비정기적으로 발행되는 새 호수와 청음노트 소식을 받아보세요',
-    subscribeEndpoint: '',
-    footerBottom: '비정기 독립 출판 웹진 · u-nha.blogspot.com\nCopyright © 2026 Seulki Solène Woo. All rights reserved.'
-  },
-  sampleNote: {
-    label: 'example — 4컷 音樂鑑賞',
-    title: '롤러코스터 《일상다반사》 2000',
-    sub: '수록곡 11개 · 45:49',
-    cuts: [
-      { n: '1컷 · 즉석 감상', text: '들떠있던 동화 같은 연예인 얘기, 허상, 유행이 아니라 정말 내 얘기를 해준다.' },
-      { n: '2–3컷 · 개인 감상', text: '도시의 밤공기와 습도까지 함께 녹음된 것 같은 담담한 호흡.' },
-      { n: '3–4컷 · 정보 · 계보', text: '같은 해 D\'Angelo 《Voodoo》, KIRINJI 《3》와 나란히 들으면 흥미롭다.' },
-      { n: '4컷 · 미래의 나를 위한 빈칸', text: '', blank: true }
+    topYoutube: DEFAULT_TOP_YT,
+    introLines: [
+      '음악을 감상하고 기록하는 것은,',
+      '나만의 낭만으로 세상을 두드리는 것.',
+      '함께 듣고, 쓰고, 낙서해 봐요.'
     ],
-    lyric: '“습관처럼 또 길을 걷다가 문득 멈춰 서면”'
+    doodleNote: '두드리기는 비정기 독립 출판 웹진입니다.',
+    mission: '좋아하는 앨범을 여러 번 들으며 가사, 소리, 제작의 맥락을 나만의 언어로 기록합니다.',
+    defaultPdf: 'note.pdf',
+    footerBottom: '© 두드리기 doodle doodle · all rights reserved'
   },
-  issues: [],
-  parallels: []
+  categories: ['음감노트', '도슨트', '인터뷰', '기고'],
+  sampleNote: {
+    album: '4컷 음악감상노트 — 예시',
+    meta: '기억이 변할 여백을 남기는 청음 기록법',
+    cuts: [
+      { label: 'Cut 01 · 첫인상', text: '처음 재생했을 때 공간에 번진 공기와 질감.', empty: false },
+      { label: 'Cut 02 · 반복 구간', text: '유독 멈춰 다시 들은 악기·보컬·리듬.', empty: false },
+      { label: 'Cut 03 · 맥락과 단서', text: '크레딧·인터뷰·리뷰를 보며 바뀐 시선.', empty: false },
+      { label: 'Cut 04 · 비워 둔 칸', text: '미래의 내 마음이 변할 때 채우기 위해 남겨 둡니다.', empty: true }
+    ]
+  },
+  issues: []
 };
 
-let data = structuredClone(FALLBACK_DATA);
-let publishedData = null;
-let currentSlide = 0;
-let activeCategory = '전체';
-let touchStartX = 0;
+let data = structuredClone(DEFAULT_DATA);
+let activeCat = '전체';
+let heroIdx = 0;
+let sessionPdfBlobUrls = {}; // temporary local preview URLs during current editing session
 
 function esc(s) {
-  return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  return String(s ?? '').replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
 }
-function linesHtml(s) {
-  return esc(s).replace(/\n/g, '<br>');
+
+function splitCsv(v) {
+  if (Array.isArray(v)) return v.map(s => String(s).trim()).filter(Boolean);
+  return String(v || '').split(',').map(s => s.trim()).filter(Boolean);
 }
+
+function toYouTubeEmbed(url) {
+  if (!url) return '';
+  const u = url.trim();
+  let id = '';
+  const m1 = u.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+  const m2 = u.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+  const m3 = u.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})/);
+  const m4 = u.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/);
+  id = (m1 && m1[1]) || (m2 && m2[1]) || (m3 && m3[1]) || (m4 && m4[1]) || '';
+  return id ? `https://www.youtube.com/embed/${id}` : '';
+}
+
 function toast(msg) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => el.classList.remove('show'), 2400);
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove('show'), 2500);
 }
 
-/* ── INTRO ── */
-function initIntro() {
-  const intro = document.getElementById('intro');
-  if (sessionStorage.getItem(INTRO_SEEN_KEY) === '1' || location.hash) {
-    intro.classList.add('hidden');
-    return;
+function saveDraft() {
+  try { localStorage.setItem('doodledoodle_v3_draft', JSON.stringify(data)); } catch (e) {
+    toast('브라우저 임시 저장 용량 초과 — data.json으로 내려받아 저장하세요!');
   }
-  document.getElementById('intro-title').addEventListener('click', () => {
-    const words = ['listen', 'note', 'doodle', 'parallel', 'ferment'];
-    words.forEach((w, i) => {
-      const span = document.createElement('span');
-      span.className = 'doodle-pop';
-      span.textContent = w;
-      span.style.left = (18 + Math.random() * 64) + '%';
-      span.style.top = (22 + Math.random() * 52) + '%';
-      document.body.appendChild(span);
-      setTimeout(() => span.classList.add('show'), i * 65);
-      setTimeout(() => span.remove(), 950 + i * 60);
-    });
-    sessionStorage.setItem(INTRO_SEEN_KEY, '1');
-    setTimeout(() => intro.classList.add('hidden'), 420);
-  });
 }
 
-/* ── DATA LOADING ── */
-async function loadData() {
+function loadDraft() {
   try {
-    const res = await fetch('./data.json?v=' + Date.now(), { cache: 'no-store' });
+    const raw = localStorage.getItem('doodledoodle_v3_draft');
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+
+function ensureCategories(obj) {
+  if (!Array.isArray(obj.categories) || !obj.categories.length) {
+    const fromIssues = Array.from(new Set((obj.issues || []).map(i => i.category).filter(Boolean)));
+    obj.categories = fromIssues.length ? fromIssues : ['음감노트', '도슨트', '인터뷰', '기고'];
+  }
+  return obj;
+}
+
+async function init() {
+  try {
+    const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
     if (res.ok) {
-      publishedData = await res.json();
-      data = structuredClone(publishedData);
+      const remote = await res.json();
+      data = ensureCategories({ ...structuredClone(DEFAULT_DATA), ...remote, site: { ...DEFAULT_DATA.site, ...(remote.site || {}) } });
     }
   } catch (e) {
-    // Fallback when opened locally without HTTP server
+    const draft = loadDraft();
+    if (draft) data = ensureCategories({ ...structuredClone(DEFAULT_DATA), ...draft, site: { ...DEFAULT_DATA.site, ...(draft.site || {}) } });
   }
-  try {
-    const saved = localStorage.getItem(DRAFT_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed && parsed.site) data = parsed;
-    }
-  } catch (e) {}
   renderAll();
   checkHashOpen();
-}
-
-function persistDraft() {
-  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) {}
-}
-
-/* ── VIEW SWITCH ── */
-function showView(name) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-' + name).classList.add('active');
-  if (name === 'studio') renderStudio();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function switchStudioTab(key, btn) {
-  document.querySelectorAll('.s-tab').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.s-panel').forEach(p => p.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('st-' + key).classList.add('active');
-}
-
-/* ── RENDER READER ── */
-function renderAll() {
-  const s = data.site || FALLBACK_DATA.site;
-  document.title = `${s.title} — doodle doodle`;
-  document.getElementById('hdr-brand').textContent = s.brand;
-  document.getElementById('hdr-title').textContent = s.title;
-  document.getElementById('txt-intro-lines').innerHTML = linesHtml(s.introLines);
-  document.getElementById('txt-doodle-note').textContent = s.doodleNote;
-  document.getElementById('txt-mission').innerHTML = linesHtml(s.mission);
-  document.getElementById('txt-sub-title').textContent = s.subTitle;
-  document.getElementById('txt-sub-sub').textContent = s.subSub;
-  document.getElementById('txt-footer-bottom').innerHTML = linesHtml(s.footerBottom);
-  document.getElementById('btn-top-pdf').href = s.defaultPdf || 'note.pdf';
-  document.getElementById('footPdfLink').href = s.defaultPdf || 'note.pdf';
-  const mailLink = document.getElementById('footMailLink');
-  mailLink.textContent = s.contribMail;
-  mailLink.href = 'mailto:' + s.contribMail;
-  document.getElementById('subHint').textContent = s.subscribeEndpoint
-    ? '이메일이 구독 접수 폼으로 바로 전달됩니다.'
-    : '현재 기본 메일 앱으로 구독 요청이 열립니다 (편집실에서 폼 URL 연동 가능).';
-
-  renderCarousel();
-  renderSampleNote();
-  renderCategoryChips();
-  renderArchive();
-  renderParallels();
-  renderStudio();
-}
-
-function renderCarousel() {
-  const stage = document.getElementById('carouselStage');
-  stage.querySelectorAll('.slide-card').forEach(el => el.remove());
-  const list = data.issues || [];
-  const prevBtn = document.getElementById('carPrev');
-  const nextBtn = document.getElementById('carNext');
-  prevBtn.classList.toggle('hide', list.length <= 1);
-  nextBtn.classList.toggle('hide', list.length <= 1);
-
-  if (!list.length) {
-    document.getElementById('heroMeta').innerHTML = `
-      <span class="issue-pill">준비 중</span>
-      <div class="hero-title">첫 호수를 빚고 있습니다</div>
-      <p class="hero-summary">편집실에서 발행물을 추가하고 data.json을 올리면 이곳에 표지가 펼쳐집니다.</p>
-    `;
-    return;
-  }
-  currentSlide = ((currentSlide % list.length) + list.length) % list.length;
-
-  list.forEach((item, idx) => {
-    const diff = idx - currentSlide;
-    let pos = 'hidden';
-    if (diff === 0) pos = '0';
-    else if (diff === -1 || diff === list.length - 1) pos = '-1';
-    else if (diff === 1 || diff === -(list.length - 1)) pos = '1';
-    else if (diff === -2 || diff === list.length - 2) pos = '-2';
-    else if (diff === 2 || diff === -(list.length - 2)) pos = '2';
-
-    const card = document.createElement('div');
-    card.className = 'slide-card';
-    card.dataset.pos = pos;
-    card.style.background = item.coverTone || '#b0cdd8';
-    card.innerHTML = `
-      ${item.cover ? `<img src="${esc(item.cover)}" alt="${esc(item.title)}" loading="lazy">` : ''}
-      <div class="sc-overlay">
-        <div class="sc-issue">${esc(item.issue)}</div>
-        <div class="sc-title">${esc(item.title)}</div>
-      </div>
-    `;
-    card.onclick = () => {
-      if (idx === currentSlide) openIssue(item.id);
-      else { currentSlide = idx; renderCarousel(); }
-    };
-    stage.appendChild(card);
-  });
-
-  const cur = list[currentSlide];
-  const pdfUrl = cur.pdf || data.site.defaultPdf || 'note.pdf';
-  document.getElementById('heroMeta').innerHTML = `
-    <span class="issue-pill">${esc(cur.issue)} · ${esc(cur.category || '')}</span>
-    <h1 class="hero-title">${esc(cur.title)}</h1>
-    ${cur.summary ? `<p class="hero-summary">${esc(cur.summary)}</p>` : ''}
-    <div class="hero-actions">
-      <button class="btn btn-accent" type="button" onclick="openIssue('${esc(cur.id)}')">이 호수 읽기</button>
-      <a class="btn" href="${esc(pdfUrl)}" target="_blank" rel="noopener">PDF 다운로드</a>
-    </div>
-  `;
-}
-
-function moveSlide(delta) {
-  const list = data.issues || [];
-  if (list.length <= 1) return;
-  currentSlide = (currentSlide + delta + list.length) % list.length;
-  renderCarousel();
-}
-
-(function bindSwipe() {
-  const st = document.getElementById('carouselStage');
-  st.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-  st.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].screenX - touchStartX;
-    if (Math.abs(dx) > 40) moveSlide(dx < 0 ? 1 : -1);
-  }, { passive: true });
-})();
-
-function renderSampleNote() {
-  const n = data.sampleNote || FALLBACK_DATA.sampleNote;
-  const cuts = (n.cuts || []).map(c => c.blank
-    ? `<div class="cut blank"><div class="cut-num">${esc(c.n)}</div><div class="cut-text">미래에 내 마음이 변했을 때<br>다시 적을 자리</div></div>`
-    : `<div class="cut"><div class="cut-num">${esc(c.n)}</div><div class="cut-text">${esc(c.text)}</div></div>`
-  ).join('');
-  document.getElementById('sampleNoteCard').innerHTML = `
-    <span class="note-label">${esc(n.label)}</span>
-    <div class="note-head">
-      <div class="note-title">${esc(n.title)}</div>
-      <div class="note-sub">${esc(n.sub)}</div>
-    </div>
-    <div class="cuts-grid">${cuts}</div>
-    ${n.lyric ? `<div class="note-lyric"><span>${esc(n.lyric)}</span><span style="font-size:0.72rem;color:var(--muted)">대표 가사 한 줄</span></div>` : ''}
-  `;
-}
-
-function renderCategoryChips() {
-  const cats = ['전체', ...new Set((data.issues || []).map(i => i.category).filter(Boolean))];
-  if (!cats.includes(activeCategory)) activeCategory = '전체';
-  document.getElementById('catChips').innerHTML = cats.map(c =>
-    `<button type="button" class="chip ${c === activeCategory ? 'active' : ''}" onclick="activeCategory='${esc(c)}';renderCategoryChips();renderArchive()">${esc(c)}</button>`
-  ).join('');
-}
-
-function renderArchive() {
-  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-  const filtered = (data.issues || []).filter(it => {
-    if (activeCategory !== '전체' && it.category !== activeCategory) return false;
-    if (!q) return true;
-    const hay = [it.issue, it.title, it.summary, it.meta, it.category, ...(it.tags || [])].join(' ').toLowerCase();
-    return hay.includes(q);
-  });
-  document.getElementById('archiveCount').textContent = `${filtered.length}권`;
-  const grid = document.getElementById('archiveGrid');
-  if (!filtered.length) {
-    grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1">조건에 맞는 발행물이 아직 없어요.</div>`;
-    return;
-  }
-  grid.innerHTML = filtered.map(it => `
-    <article class="issue-card" onclick="openIssue('${esc(it.id)}')">
-      <div class="ic-cover" style="background:${esc(it.coverTone || '#b0cdd8')}">
-        ${it.cover ? `<img src="${esc(it.cover)}" alt="${esc(it.title)}" loading="lazy">` : ''}
-        <span>${esc(it.issue)}</span>
-      </div>
-      <div class="ic-body">
-        <div class="ic-top"><span class="ic-cat">${esc(it.category || '기록')}</span><span>${esc(it.date || '')}</span></div>
-        <h3 class="ic-title">${esc(it.title)}</h3>
-        <p class="ic-sum">${esc(it.summary || '')}</p>
-        <div class="ic-tags">${(it.tags || []).map(t => `<span class="tag">#${esc(t)}</span>`).join('')}</div>
-      </div>
-    </article>
-  `).join('');
-}
-
-function renderParallels() {
-  const el = document.getElementById('parallelList');
-  if (!el) return;
-  const list = data.parallels || [];
-  if (!list.length) {
-    el.innerHTML = `<div class="empty-box">등록된 음악사조 평행선이 아직 없어요. 편집실에서 추가할 수 있습니다.</div>`;
-    return;
-  }
-  el.innerHTML = list.map(p => `
-    <div class="pl-row" id="pl-${esc(p.id)}">
-      <div class="pl-era">${esc(p.era)}</div>
-      <div>
-        <div class="pl-theme">${esc(p.theme)}</div>
-        ${p.note ? `<p class="pl-note">${esc(p.note)}</p>` : ''}
-        <div class="pl-cols">
-          <div class="pl-col"><div class="pl-col-label">국내</div><div class="pl-col-val">${esc(p.korea || '—')}</div></div>
-          <div class="pl-col"><div class="pl-col-label">해외 · 일본</div><div class="pl-col-val">${esc(p.world || '—')}</div></div>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-/* ── MODAL ── */
-function openIssue(id) {
-  const it = (data.issues || []).find(x => x.id === id);
-  if (!it) return;
-  const pdfUrl = it.pdf || data.site.defaultPdf || 'note.pdf';
-  const credits = (it.credits || []).map(c => `<div class="m-credit-row"><strong>${esc(c.label)}</strong><span>${esc(c.value)}</span></div>`).join('');
-  document.getElementById('modalContent').innerHTML = `
-    <div class="m-badge">${esc(it.issue)} · ${esc(it.category || '')} ${it.date ? '· ' + esc(it.date) : ''}</div>
-    <h2 class="m-title">${esc(it.title)}</h2>
-    ${it.meta ? `<div class="m-meta">${esc(it.meta)}</div>` : ''}
-    ${it.cover ? `<img class="m-cover" src="${esc(it.cover)}" alt="${esc(it.title)}">` : ''}
-    <div class="m-essay">${esc(it.essay || it.summary || '')}</div>
-    ${credits ? `<div class="m-credits">${credits}</div>` : ''}
-    <div class="m-actions">
-      <a class="btn btn-accent" href="${esc(pdfUrl)}" target="_blank" rel="noopener">PDF 내려받기</a>
-      <button class="btn" type="button" onclick="copyIssueLink('${esc(it.id)}')">공유 링크 복사</button>
-    </div>
-  `;
-  document.getElementById('modal-overlay').classList.add('open');
-  history.replaceState(null, '', '#issue=' + encodeURIComponent(id));
-}
-
-function closeModal() {
-  document.getElementById('modal-overlay').classList.remove('open');
-  if (location.hash.startsWith('#issue=')) history.replaceState(null, '', location.pathname + location.search);
-}
-
-function copyIssueLink(id) {
-  const url = location.origin + location.pathname + '#issue=' + encodeURIComponent(id);
-  navigator.clipboard?.writeText(url).then(() => toast('호수 공유 링크를 복사했어요!')).catch(() => toast(url));
+  window.addEventListener('hashchange', checkHashOpen);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 }
 
 function checkHashOpen() {
@@ -960,108 +835,314 @@ function handleSecretTap() {
   }
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-
-/* ── SUBSCRIBE ── */
-async function handleSubscribe(e) {
-  e.preventDefault();
-  const email = document.getElementById('subEmail').value.trim();
-  if (!email) return;
-  const endpoint = (data.site.subscribeEndpoint || '').trim();
-  if (endpoint) {
-    try {
-      const r = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, source: 'doodledoodle' })
-      });
-      if (r.ok) {
-        document.getElementById('subEmail').value = '';
-        toast('구독 신청이 접수됐어요!');
-        return;
-      }
-    } catch (err) {}
+function showView(name) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  if (name === 'studio') {
+    renderStudio();
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  const subj = encodeURIComponent('《두드리기》 무료 구독 신청');
-  const body = encodeURIComponent(`안녕하세요, 《두드리기》 구독 신청합니다.\n이메일: ${email}`);
-  location.href = `mailto:${data.site.contribMail}?subject=${subj}&body=${body}`;
-  toast('메일 앱이 열렸습니다. 전송만 누르시면 끝!');
+}
+
+function switchStudioTab(name, btn) {
+  document.querySelectorAll('.s-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.s-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('st-' + name).classList.add('active');
+}
+
+function renderAll() {
+  renderSite();
+  renderHero();
+  renderSampleNote();
+  renderArchive();
+}
+
+function renderSite() {
+  const s = data.site;
+  document.title = `${s.title} — ${s.brand}`;
+  document.getElementById('hdr-brand').textContent = s.brand;
+  document.getElementById('hdr-title').textContent = s.title;
+  const ytEmbed = toYouTubeEmbed(s.topYoutube || DEFAULT_TOP_YT) || toYouTubeEmbed(DEFAULT_TOP_YT);
+  document.getElementById('topYtFrame').src = ytEmbed;
+  document.getElementById('txt-intro-lines').innerHTML = (s.introLines || []).map(l => `<p>${esc(l)}</p>`).join('');
+  document.getElementById('txt-doodle-note').textContent = s.doodleNote || '';
+  document.getElementById('txt-mission').textContent = s.mission || '';
+  const pdf = s.defaultPdf || 'note.pdf';
+  document.getElementById('btn-top-pdf').href = pdf;
+  document.getElementById('footPdfLink').href = pdf;
+  document.getElementById('txt-footer-bottom').textContent = s.footerBottom || '';
+}
+
+function getPinnedIssues() {
+  const pinned = (data.issues || []).filter(i => i.pinned);
+  return pinned.length ? pinned : (data.issues || []).slice(0, 1);
+}
+
+function renderHero() {
+  const list = getPinnedIssues();
+  const grid = document.getElementById('heroGrid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1">첫 발행물을 등록하면 여기에 잡지 표지처럼 표시돼요.</div>`;
+    return;
+  }
+  if (heroIdx >= list.length) heroIdx = 0;
+  const it = list[heroIdx];
+  const artists = splitCsv(it.meta);
+  const coverInner = it.cover
+    ? `<img class="book-cover-img" src="${esc(it.cover)}" alt="${esc(it.title)}">`
+    : `<div class="book-cover-blank" style="background:linear-gradient(155deg,${esc(it.tone || '#b0cdd8')},${esc(it.tone || '#b0cdd8')}dd)"></div>`;
+
+  grid.innerHTML = `
+    <div class="book-wrap" onclick="openIssue('${esc(it.id)}')" role="button" tabindex="0" aria-label="${esc(it.title)} 열기">
+      <div class="book-3d">${coverInner}</div>
+    </div>
+    <div class="hero-info" onclick="openIssue('${esc(it.id)}')">
+      <div class="hero-kicker">${esc(it.issue || 'featured issue')} · ${esc(it.category || '')}</div>
+      <h1 class="hero-title">${esc(it.title)}</h1>
+      ${it.summary ? `<p class="hero-summary">${esc(it.summary)}</p>` : ''}
+      ${artists.length ? `<div class="hero-meta-row">${artists.map(a => `<span class="meta-pill">${esc(a)}</span>`).join('')}</div>` : ''}
+      <div class="hero-subline">${esc(it.date || '')}${it.youtube ? ' · Full Album 포함' : ''}${(it.pdf || data.site.defaultPdf) ? ' · PDF 뷰어' : ''}</div>
+      ${list.length > 1 ? `
+        <div class="hero-switch" onclick="event.stopPropagation()">
+          ${list.map((_, i) => `<button class="hero-dot ${i===heroIdx?'active':''}" type="button" onclick="heroIdx=${i};renderHero()" aria-label="고정 글 ${i+1}"></button>`).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderSampleNote() {
+  const n = data.sampleNote || DEFAULT_DATA.sampleNote;
+  document.getElementById('sampleNoteCard').innerHTML = `
+    <div class="note-card-head">
+      <div class="note-album">${esc(n.album)}</div>
+      <div class="note-meta">${esc(n.meta)}</div>
+    </div>
+    <div class="cuts">
+      ${(n.cuts || []).map(c => `
+        <div class="cut ${c.empty ? 'empty' : ''}">
+          <div class="cut-num">${esc(c.label)}</div>
+          <div class="cut-text">${esc(c.text)}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderArchive() {
+  const cats = ['전체', ...(data.categories || [])];
+  if (!cats.includes(activeCat)) activeCat = '전체';
+  document.getElementById('catChips').innerHTML = cats.map(c =>
+    `<button class="chip ${c === activeCat ? 'active' : ''}" type="button" onclick="activeCat='${esc(c)}';renderArchive()">${esc(c)}</button>`
+  ).join('');
+
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const filtered = (data.issues || []).filter(it => {
+    if (activeCat !== '전체' && it.category !== activeCat) return false;
+    if (!q) return true;
+    const hay = [it.issue, it.title, it.summary, it.meta, it.category, ...(it.tags || [])].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+
+  document.getElementById('archiveCount').textContent = `${filtered.length}권`;
+  const grid = document.getElementById('archiveGrid');
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty-box">아직 표시할 발행물이 없어요.</div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(it => {
+    const artists = splitCsv(it.meta);
+    return `
+      <article class="card" onclick="openIssue('${esc(it.id)}')">
+        <div class="card-cover-box" style="background:${esc(it.tone || '#c8dde5')}">
+          ${it.cover ? `<img src="${esc(it.cover)}" alt="${esc(it.title)}">` : ''}
+        </div>
+        <div class="card-body">
+          <div class="card-kicker">
+            <span class="card-cat">${esc(it.category || '')}</span>
+            <span>${esc(it.date || '')}</span>
+          </div>
+          <h3 class="card-title">${esc(it.title)}</h3>
+          ${artists.length ? `<div class="card-artists">${artists.map(a => `<span class="artist-chip">${esc(a)}</span>`).join('')}</div>` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+/* ── POPUP MODAL (YOUTUBE + PDF VIEWER) ── */
+function openIssue(id) {
+  const it = (data.issues || []).find(x => x.id === id);
+  if (!it) return;
+  history.replaceState(null, '', '#issue=' + encodeURIComponent(id));
+  document.getElementById('m-kicker').textContent = `${it.issue || ''} · ${it.category || ''}`;
+  document.getElementById('m-title').textContent = it.title || '';
+  document.getElementById('m-date').textContent = it.date || '';
+
+  const ytWrap = document.getElementById('m-yt-wrap');
+  const embed = toYouTubeEmbed(it.youtube);
+  if (embed) {
+    ytWrap.style.display = 'block';
+    ytWrap.innerHTML = `<iframe src="${esc(embed)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Full Album Video"></iframe>`;
+  } else {
+    ytWrap.style.display = 'none';
+    ytWrap.innerHTML = '';
+  }
+
+  const artists = splitCsv(it.meta);
+  const tags = (it.tags || []).map(t => `#${t}`);
+  document.getElementById('m-meta-chips').innerHTML = [
+    ...artists.map(a => `<span class="meta-pill">${esc(a)}</span>`),
+    ...tags.map(t => `<span class="meta-pill" style="background:#fff">${esc(t)}</span>`)
+  ].join('');
+
+  const essayEl = document.getElementById('m-essay');
+  if (it.essay && it.essay.trim()) {
+    essayEl.style.display = 'block';
+    essayEl.textContent = it.essay;
+  } else {
+    essayEl.style.display = 'none';
+  }
+
+  const pdfUrl = sessionPdfBlobUrls[it.id] || it.pdf || data.site.defaultPdf || '';
+  const pdfBox = document.getElementById('m-pdf-box');
+  if (pdfUrl) {
+    pdfBox.style.display = 'block';
+    document.getElementById('m-pdf-open').href = pdfUrl;
+    document.getElementById('m-pdf-frame').src = pdfUrl.startsWith('blob:') ? pdfUrl : (pdfUrl + (pdfUrl.includes('#') ? '' : '#view=FitH'));
+  } else {
+    pdfBox.style.display = 'none';
+    document.getElementById('m-pdf-frame').src = '';
+  }
+
+  document.getElementById('readerModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('readerModal').classList.remove('open');
+  document.getElementById('m-yt-wrap').innerHTML = '';
+  document.getElementById('m-pdf-frame').src = '';
+  document.body.style.overflow = '';
+  if (location.hash.startsWith('#issue=')) history.replaceState(null, '', '#top');
 }
 
 /* ── STUDIO ── */
 function renderStudio() {
+  const catSel = document.getElementById('f-cat');
+  const prevCat = catSel.value;
+  catSel.innerHTML = (data.categories || []).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  if (prevCat && data.categories.includes(prevCat)) catSel.value = prevCat;
+
   const s = data.site;
   document.getElementById('s-brand').value = s.brand || '';
   document.getElementById('s-title').value = s.title || '';
-  document.getElementById('s-intro').value = s.introLines || '';
+  document.getElementById('s-top-yt').value = s.topYoutube || DEFAULT_TOP_YT;
+  document.getElementById('s-intro').value = (s.introLines || []).join('\n');
   document.getElementById('s-doodle').value = s.doodleNote || '';
-  document.getElementById('s-pdf').value = s.defaultPdf || '';
   document.getElementById('s-mission').value = s.mission || '';
-  document.getElementById('s-mail').value = s.contribMail || '';
-  document.getElementById('s-suburl').value = s.subscribeEndpoint || '';
-  document.getElementById('s-subtitle').value = s.subTitle || '';
-  document.getElementById('s-subsub').value = s.subSub || '';
+  document.getElementById('s-pdf').value = s.defaultPdf || 'note.pdf';
   document.getElementById('s-footer').value = s.footerBottom || '';
 
-  document.getElementById('st-issue-list').innerHTML = (data.issues || []).map((it, i) => `
+  document.getElementById('st-issue-list').innerHTML = (data.issues || []).map(it => `
     <div class="s-row">
       <div>
-        <div class="s-row-title">${esc(it.issue)} · ${esc(it.title)}</div>
-        <div class="s-row-sub">${esc(it.category || '')} · ${esc(it.date || '')} · PDF: ${esc(it.pdf || '기본')}</div>
+        <div class="s-row-title">${it.pinned ? '📌 ' : ''}${esc(it.issue)} · ${esc(it.title)}</div>
+        <div class="s-row-sub">${esc(it.category)} · ${esc(it.date || '')}${it.youtube ? ' · YouTube' : ''}${it.pdf ? ' · PDF' : ''}</div>
       </div>
       <div class="s-row-acts">
+        <button class="btn btn-sm" type="button" onclick="openIssue('${esc(it.id)}')">미리보기</button>
         <button class="btn btn-sm" type="button" onclick="editIssue('${esc(it.id)}')">수정</button>
-        ${i > 0 ? `<button class="btn btn-sm" type="button" onclick="moveIssue(${i},-1)">↑</button>` : ''}
         <button class="btn btn-sm btn-danger" type="button" onclick="deleteIssue('${esc(it.id)}')">삭제</button>
       </div>
     </div>
   `).join('') || `<div class="empty-box">아직 발행물이 없습니다.</div>`;
 
-  const plEl = document.getElementById('st-parallel-list');
-  if (plEl) plEl.innerHTML = (data.parallels || []).map(p => `
-    <div class="s-row">
-      <div>
-        <div class="s-row-title">${esc(p.era)} · ${esc(p.theme)}</div>
-        <div class="s-row-sub">${esc(p.korea || '')} ↔ ${esc(p.world || '')}</div>
-      </div>
-      <div class="s-row-acts">
-        <button class="btn btn-sm" type="button" onclick="editParallel('${esc(p.id)}')">수정</button>
-        <button class="btn btn-sm btn-danger" type="button" onclick="deleteParallel('${esc(p.id)}')">삭제</button>
-      </div>
+  document.getElementById('catManageList').innerHTML = (data.categories || []).map((c, i) => `
+    <div class="cat-manage-row">
+      <input type="text" value="${esc(c)}" id="cat-inp-${i}">
+      <button class="btn btn-sm" type="button" onclick="renameCategory(${i})">이름 변경</button>
+      <button class="btn btn-sm btn-danger" type="button" onclick="deleteCategory(${i})">삭제</button>
     </div>
-  `).join('') || `<div class="empty-box">등록된 평행선이 없습니다.</div>`;
+  `).join('');
+}
+
+function handleCoverUpload(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 720;
+      const scale = Math.min(1, maxW / img.width);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+      document.getElementById('f-cover').value = dataUrl;
+      const prev = document.getElementById('coverPreview');
+      prev.src = dataUrl;
+      prev.style.display = 'block';
+      toast('표지 이미지가 압축되어 준비됐어요!');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function clearCover() {
+  document.getElementById('f-cover').value = '';
+  document.getElementById('f-cover-file').value = '';
+  const prev = document.getElementById('coverPreview');
+  prev.src = '';
+  prev.style.display = 'none';
+}
+
+let pendingPdfBlob = null;
+function handlePdfPick(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  pendingPdfBlob = URL.createObjectURL(file);
+  const safeName = file.name.replace(/\s+/g, '-');
+  document.getElementById('f-pdf').value = `pdfs/${safeName}`;
+  document.getElementById('pdfPickHint').innerHTML = `선택됨: <strong>${esc(safeName)}</strong> — 저장 후 <strong>미리보기</strong>로 바로 확인 가능! 실사이트 반영 시 이 파일을 레포 <code>pdfs/${esc(safeName)}</code> 경로에 함께 올려 주세요.`;
+  toast('PDF가 선택됐어요!');
 }
 
 function saveIssueForm(e) {
   e.preventDefault();
   const id = document.getElementById('f-id').value || ('issue-' + Date.now().toString(36));
+  if (pendingPdfBlob) {
+    sessionPdfBlobUrls[id] = pendingPdfBlob;
+    pendingPdfBlob = null;
+  }
   const item = {
     id,
     issue: document.getElementById('f-issue').value.trim(),
     category: document.getElementById('f-cat').value,
     title: document.getElementById('f-title').value.trim(),
     date: document.getElementById('f-date').value,
-    coverTone: document.getElementById('f-tone').value,
+    tone: document.getElementById('f-tone').value,
     cover: document.getElementById('f-cover').value.trim(),
     pdf: document.getElementById('f-pdf').value.trim(),
-    tags: document.getElementById('f-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+    youtube: document.getElementById('f-youtube').value.trim(),
+    tags: splitCsv(document.getElementById('f-tags').value),
     meta: document.getElementById('f-meta').value.trim(),
     summary: document.getElementById('f-summary').value.trim(),
     essay: document.getElementById('f-essay').value,
-    credits: []
+    pinned: document.getElementById('f-pinned').checked
   };
   const idx = data.issues.findIndex(x => x.id === id);
-  if (idx >= 0) {
-    item.credits = data.issues[idx].credits || [];
-    data.issues[idx] = item;
-  } else {
-    data.issues.unshift(item);
-  }
-  data.updatedAt = new Date().toISOString().slice(0, 10);
-  persistDraft();
+  if (idx >= 0) data.issues[idx] = item;
+  else data.issues.unshift(item);
+  saveDraft();
   renderAll();
+  renderStudio();
   resetIssueForm();
-  toast('발행물이 임시 저장됐어요. data.json을 내려받아 GitHub에 올려 주세요!');
+  toast('임시 저장 완료! data.json 내려받아 GitHub에 올리면 반영돼요.');
 }
 
 function editIssue(id) {
@@ -1069,147 +1150,114 @@ function editIssue(id) {
   if (!it) return;
   document.getElementById('f-id').value = it.id;
   document.getElementById('f-issue').value = it.issue || '';
-  document.getElementById('f-cat').value = it.category || '음감노트';
+  document.getElementById('f-cat').value = it.category || data.categories[0] || '';
   document.getElementById('f-title').value = it.title || '';
   document.getElementById('f-date').value = it.date || '';
-  document.getElementById('f-tone').value = it.coverTone || '#b0cdd8';
+  document.getElementById('f-tone').value = it.tone || '#b0cdd8';
   document.getElementById('f-cover').value = it.cover || '';
+  const prev = document.getElementById('coverPreview');
+  if (it.cover) { prev.src = it.cover; prev.style.display = 'block'; } else { prev.style.display = 'none'; }
   document.getElementById('f-pdf').value = it.pdf || '';
+  document.getElementById('f-youtube').value = it.youtube || '';
   document.getElementById('f-tags').value = (it.tags || []).join(', ');
   document.getElementById('f-meta').value = it.meta || '';
   document.getElementById('f-summary').value = it.summary || '';
   document.getElementById('f-essay').value = it.essay || '';
+  document.getElementById('f-pinned').checked = !!it.pinned;
+  document.getElementById('f-submit').textContent = '수정 저장';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function resetIssueForm() {
   document.getElementById('f-id').value = '';
   document.querySelector('#st-issues form').reset();
-  document.getElementById('f-tone').value = '#b0cdd8';
-}
-
-function moveIssue(i, d) {
-  const j = i + d;
-  if (j < 0 || j >= data.issues.length) return;
-  [data.issues[i], data.issues[j]] = [data.issues[j], data.issues[i]];
-  persistDraft();
-  renderAll();
+  clearCover();
+  pendingPdfBlob = null;
+  document.getElementById('f-submit').textContent = '발행물 저장';
 }
 
 function deleteIssue(id) {
+  if (!confirm('이 발행물을 삭제할까요?')) return;
   data.issues = data.issues.filter(x => x.id !== id);
-  persistDraft();
-  renderAll();
-  toast('삭제했습니다.');
+  saveDraft(); renderAll(); renderStudio();
+  toast('삭제됐어요.');
 }
 
-function saveParallelForm(e) {
-  e.preventDefault();
-  const id = document.getElementById('p-id').value || ('p-' + Date.now().toString(36));
-  const item = {
-    id,
-    era: document.getElementById('p-era').value.trim(),
-    theme: document.getElementById('p-theme').value.trim(),
-    note: document.getElementById('p-note').value.trim(),
-    korea: document.getElementById('p-korea').value.trim(),
-    world: document.getElementById('p-world').value.trim()
-  };
-  const idx = data.parallels.findIndex(x => x.id === id);
-  if (idx >= 0) data.parallels[idx] = item;
-  else data.parallels.push(item);
-  persistDraft();
-  renderAll();
-  resetParallelForm();
-  toast('평행선이 임시 저장됐어요!');
+function addCategory() {
+  const inp = document.getElementById('newCatInput');
+  const name = inp.value.trim();
+  if (!name) return;
+  if (data.categories.includes(name)) { toast('이미 있는 카테고리예요.'); return; }
+  data.categories.push(name);
+  inp.value = '';
+  saveDraft(); renderAll(); renderStudio();
+  toast(`'${name}' 추가됐어요!`);
 }
 
-function editParallel(id) {
-  const p = data.parallels.find(x => x.id === id);
-  if (!p) return;
-  document.getElementById('p-id').value = p.id;
-  document.getElementById('p-era').value = p.era || '';
-  document.getElementById('p-theme').value = p.theme || '';
-  document.getElementById('p-note').value = p.note || '';
-  document.getElementById('p-korea').value = p.korea || '';
-  document.getElementById('p-world').value = p.world || '';
+function renameCategory(i) {
+  const oldName = data.categories[i];
+  const newName = document.getElementById('cat-inp-' + i).value.trim();
+  if (!newName || newName === oldName) return;
+  if (data.categories.includes(newName)) { toast('같은 이름이 이미 있어요.'); return; }
+  data.categories[i] = newName;
+  data.issues.forEach(it => { if (it.category === oldName) it.category = newName; });
+  if (activeCat === oldName) activeCat = newName;
+  saveDraft(); renderAll(); renderStudio();
+  toast(`'${oldName}' → '${newName}' 변경 완료!`);
 }
 
-function resetParallelForm() {
-  document.getElementById('p-id').value = '';
-  document.querySelector('#st-parallels form').reset();
-}
-
-function deleteParallel(id) {
-  data.parallels = data.parallels.filter(x => x.id !== id);
-  persistDraft();
-  renderAll();
-  toast('삭제했습니다.');
+function deleteCategory(i) {
+  const name = data.categories[i];
+  if (data.categories.length <= 1) { toast('최소 1개 카테고리는 있어야 해요.'); return; }
+  if (!confirm(`'${name}' 카테고리를 삭제할까요?`)) return;
+  data.categories.splice(i, 1);
+  saveDraft(); renderAll(); renderStudio();
+  toast('삭제됐어요.');
 }
 
 function saveSiteForm(e) {
   e.preventDefault();
-  data.site = {
-    brand: document.getElementById('s-brand').value.trim(),
-    title: document.getElementById('s-title').value.trim(),
-    introLines: document.getElementById('s-intro').value,
-    doodleNote: document.getElementById('s-doodle').value.trim(),
-    defaultPdf: document.getElementById('s-pdf').value.trim() || 'note.pdf',
-    mission: document.getElementById('s-mission').value,
-    contribMail: document.getElementById('s-mail').value.trim(),
-    subscribeEndpoint: document.getElementById('s-suburl').value.trim(),
-    subTitle: document.getElementById('s-subtitle').value.trim(),
-    subSub: document.getElementById('s-subsub').value.trim(),
-    footerBottom: document.getElementById('s-footer').value
-  };
-  persistDraft();
-  renderAll();
-  toast('설정이 임시 저장됐어요!');
+  data.site.brand = document.getElementById('s-brand').value.trim();
+  data.site.title = document.getElementById('s-title').value.trim();
+  data.site.topYoutube = document.getElementById('s-top-yt').value.trim() || DEFAULT_TOP_YT;
+  data.site.introLines = document.getElementById('s-intro').value.split('\n').map(s => s.trim()).filter(Boolean);
+  data.site.doodleNote = document.getElementById('s-doodle').value.trim();
+  data.site.mission = document.getElementById('s-mission').value.trim();
+  data.site.defaultPdf = document.getElementById('s-pdf').value.trim() || 'note.pdf';
+  data.site.footerBottom = document.getElementById('s-footer').value.trim();
+  saveDraft(); renderSite();
+  toast('홈 문구·플레이리스트가 저장됐어요!');
 }
 
-function downloadDataJson() {
-  data.updatedAt = new Date().toISOString().slice(0, 10);
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+function exportJson() {
+  const payload = { ...data, updatedAt: new Date().toISOString().slice(0, 10) };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'data.json';
   a.click();
-  URL.revokeObjectURL(a.href);
-  toast('data.json 내려받기 완료! GitHub 레포에 올려 주세요.');
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast('data.json 다운로드 완료!');
 }
 
-function triggerImport() {
-  document.getElementById('importFile').click();
-}
-
-function importDataJson(e) {
-  const f = e.target.files?.[0];
-  if (!f) return;
+function triggerImportJson() { document.getElementById('jsonFileInput').click(); }
+function importJsonFile(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
   const r = new FileReader();
   r.onload = () => {
     try {
-      const obj = JSON.parse(r.result);
-      if (!obj.site || !Array.isArray(obj.issues)) throw new Error();
-      data = obj;
-      persistDraft();
-      renderAll();
-      toast('data.json을 불러왔어요!');
-    } catch (err) {
-      toast('올바른 data.json 형식이 아닙니다.');
-    }
+      const parsed = JSON.parse(r.result);
+      data = ensureCategories({ ...structuredClone(DEFAULT_DATA), ...parsed, site: { ...DEFAULT_DATA.site, ...(parsed.site || {}) } });
+      saveDraft(); renderAll(); renderStudio();
+      toast('data.json 불러오기 완료!');
+    } catch (err) { toast('JSON 형식을 확인해 주세요.'); }
   };
-  r.readAsText(f);
+  r.readAsText(file);
   e.target.value = '';
 }
 
-function resetDraftToPublished() {
-  localStorage.removeItem(DRAFT_KEY);
-  data = structuredClone(publishedData || FALLBACK_DATA);
-  renderAll();
-  toast('임시 변경을 버리고 원본으로 되돌렸어요.');
-}
-
-initIntro();
-loadData();
+init();
 </script>
 </body>
 </html>
