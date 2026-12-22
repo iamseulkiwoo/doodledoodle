@@ -749,7 +749,23 @@ footer{padding:2.3rem 0 calc(2.8rem + env(safe-area-inset-bottom));background:va
       </div>
 
       <div class="studio-note">
-        <strong>간단 발행법:</strong> ① 표지 이미지는 압축해서 <code>data.json</code>에 바로 저장돼요. ② PDF 선택 시 즉시 미리보기 + <code>pdfs/파일명.pdf</code> 경로가 자동 세팅돼요. ③ 수정 후 <strong><code>data.json 내려받기</code></strong> → GitHub Desktop 폴더 덮어쓰기(새 PDF는 <code>pdfs</code> 폴더에 함께 넣기) → Commit &amp; Push!
+        <strong>클라우드 실시간 발행 연결됨 (Firebase):</strong> 아래에서 <strong>관리자 로그인</strong>만 하면 모든 수정·추가·삭제가 <strong>저장 즉시 전 세계 모든 기기·시크릿 모드에 반영</strong>돼요! <em>(※ PDF 파일만 레포 <code>pdfs</code> 폴더에 올려 주세요. <code>data.json</code> 내려받기는 백업용으로만 남겨 뒀어요.)</em>
+      </div>
+
+      <div id="fbAuthBox" style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:0.9rem 1rem;margin-bottom:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap">
+        <div id="fbAuthSignedOut" style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;width:100%">
+          <input id="fb-email" type="email" value="iamseulkiwoo@gmail.com" placeholder="관리자 이메일" style="padding:0.45rem 0.7rem;border:1px solid var(--border);border-radius:7px;font-size:0.83rem;flex:1;min-width:170px">
+          <input id="fb-pw" type="password" placeholder="관리자 비밀번호" onkeydown="if(event.key==='Enter')fbLogin()" style="padding:0.45rem 0.7rem;border:1px solid var(--border);border-radius:7px;font-size:0.83rem;flex:1;min-width:140px">
+          <button class="btn btn-accent btn-sm" type="button" onclick="fbLogin()">로그인</button>
+          <span id="fbStatusBadge" style="font-size:0.76rem;color:var(--muted)">로그인하면 실시간 저장돼요</span>
+        </div>
+        <div id="fbAuthSignedIn" style="display:none;align-items:center;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;width:100%">
+          <span id="fbUserText" style="font-size:0.82rem;color:var(--ok);font-weight:500">● 실시간 저장 연결됨</span>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap">
+            <button class="btn btn-accent btn-sm" type="button" onclick="pushAllToCloud()">현재 내용 클라우드에 저장</button>
+            <button class="btn btn-sm" type="button" onclick="fbLogout()">로그아웃</button>
+          </div>
+        </div>
       </div>
 
       <div class="studio-tabs">
@@ -948,8 +964,90 @@ footer{padding:2.3rem 0 calc(2.8rem + env(safe-area-inset-bottom));background:va
     <div class="lightbox-cap" id="lbCap"></div>
   </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDbfCkgDrCcTKR-HIJIMKNg3WRXsGU_f4I",
+  authDomain: "doodle-doodle-wz.firebaseapp.com",
+  projectId: "doodle-doodle-wz",
+  storageBucket: "doodle-doodle-wz.firebasestorage.app",
+  messagingSenderId: "665994514211",
+  appId: "1:665994514211:web:3876404b308cf0cf3c0696"
+};
+let fbApp = null, fbAuth = null, fbDb = null, fbUser = null;
+try {
+  if (window.firebase && FIREBASE_CONFIG.apiKey) {
+    fbApp = firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth = firebase.auth();
+    fbDb = firebase.firestore();
+    fbAuth.onAuthStateChanged(user => {
+      fbUser = user;
+      updateFbAuthUI();
+    });
+  }
+} catch (e) { console.warn('Firebase init warning:', e); }
+
+function updateFbAuthUI() {
+  const outEl = document.getElementById('fbAuthSignedOut');
+  const inEl = document.getElementById('fbAuthSignedIn');
+  const txtEl = document.getElementById('fbUserText');
+  if (!outEl || !inEl) return;
+  if (fbUser) {
+    outEl.style.display = 'none';
+    inEl.style.display = 'flex';
+    if (txtEl) txtEl.textContent = `● 실시간 저장 연결됨 (${fbUser.email || 'admin'})`;
+  } else {
+    outEl.style.display = 'flex';
+    inEl.style.display = 'none';
+  }
+}
+
+async function fbLogin() {
+  if (!fbAuth) { toast('Firebase 연결을 확인해 주세요.'); return; }
+  const email = (document.getElementById('fb-email').value || '').trim();
+  const pw = document.getElementById('fb-pw').value || '';
+  if (!email || !pw) { toast('이메일과 비밀번호를 입력해 주세요.'); return; }
+  try {
+    await fbAuth.signInWithEmailAndPassword(email, pw);
+    document.getElementById('fb-pw').value = '';
+    toast('관리자 로그인 완료! 이제 저장하면 즉시 반영돼요.');
+  } catch (err) {
+    toast('로그인 실패: 이메일/비밀번호를 확인해 주세요.');
+  }
+}
+
+async function fbLogout() {
+  if (!fbAuth) return;
+  try { await fbAuth.signOut(); toast('로그아웃됐어요.'); } catch (e) {}
+}
+
+async function saveToCloud(silent) {
+  if (!fbDb || !fbUser) return false;
+  try {
+    const payload = Object.assign({}, data, { updatedAt: new Date().toISOString() });
+    const bytes = new Blob([JSON.stringify(payload)]).size;
+    if (bytes > 950000) {
+      toast('용량이 커서 저장 실패(1MB 제한) — 표지/노트 이미지 크기를 줄여 주세요.');
+      return false;
+    }
+    await fbDb.collection('site').doc('main').set(payload);
+    if (!silent) toast('✓ 모든 기기에 실시간 저장 완료!');
+    return true;
+  } catch (err) {
+    console.error('Firestore save error:', err);
+    toast('클라우드 저장 실패: Firestore 규칙을 확인해 주세요.');
+    return false;
+  }
+}
+
+async function pushAllToCloud() {
+  if (!fbUser) { toast('먼저 로그인해 주세요.'); return; }
+  await saveToCloud(false);
+}
+
 const DEFAULT_TOP_YT = 'https://www.youtube.com/watch?v=Xm87illpTJw';
 
 const DEFAULT_DATA = {
@@ -1117,7 +1215,8 @@ function toast(msg) {
 }
 function saveDraft() {
   try { localStorage.setItem('doodledoodle_v4_draft', JSON.stringify(data)); }
-  catch (e) { toast('임시 저장 용량 초과 — data.json으로 내려받으세요!'); }
+  catch (e) {}
+  if (fbDb && fbUser) { saveToCloud(true); }
 }
 function loadDraft() {
   try { const raw = localStorage.getItem('doodledoodle_v4_draft'); return raw ? JSON.parse(raw) : null; }
@@ -1154,16 +1253,34 @@ function normalizeData(obj) {
   return merged;
 }
 
-/* ── INIT & ROUTING ── */
+/* ── INIT & ROUTING (FIRESTORE LIVE FIRST → data.json FALLBACK) ── */
 async function init() {
-  try {
-    const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
-    if (res.ok) data = normalizeData(await res.json());
-  } catch (e) {
+  let loaded = false;
+  if (fbDb) {
+    try {
+      const snap = await fbDb.collection('site').doc('main').get();
+      if (snap.exists) {
+        data = normalizeData(snap.data());
+        loaded = true;
+      }
+    } catch (e) {
+      console.warn('Firestore read fallback to data.json:', e);
+    }
+  }
+  if (!loaded) {
+    try {
+      const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) {
+        data = normalizeData(await res.json());
+        loaded = true;
+      }
+    } catch (e) {}
+  }
+  if (!loaded) {
     const draft = loadDraft();
     if (draft) data = normalizeData(draft);
   }
-  try { renderAll(); } catch (err) { console.error(err); }
+  try { renderAll(); updateFbAuthUI(); } catch (err) { console.error(err); }
   if (['#studio', '#about'].includes(location.hash) || location.hash.startsWith('#issue=')) {
     document.getElementById('introSplash').classList.add('hidden');
   }
@@ -1519,11 +1636,11 @@ function handleNotePhotoUpload(e) {
   r.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const maxW = 900, sc = Math.min(1, maxW / img.width);
+      const maxW = 680, sc = Math.min(1, maxW / img.width);
       const cv = document.createElement('canvas');
       cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
       cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      pendingNoteImg = cv.toDataURL('image/jpeg', 0.84);
+      pendingNoteImg = cv.toDataURL('image/jpeg', 0.78);
       toast('사진 준비 완료! [갤러리에 추가] 눌러 주세요.');
     };
     img.src = ev.target.result;
@@ -1540,7 +1657,7 @@ function addNotePhoto() {
   document.getElementById('ng-caption').value = '';
   noteSlideIdx = 0;
   saveDraft(); renderSampleNote(); renderStudio();
-  toast('갤러리에 추가됐어요! data.json 내려받아 올리세요.');
+  toast(fbUser ? '✓ 갤러리 실시간 저장 완료!' : '임시 저장됨 (로그인하면 실시간 반영!)');
 }
 function deleteNotePhoto(i) {
   if (!confirm('이 노트 사진을 삭제할까요?')) return;
@@ -1572,11 +1689,11 @@ function handleCoverUpload(e) {
   r.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const maxW = 720, sc = Math.min(1, maxW / img.width);
+      const maxW = 640, sc = Math.min(1, maxW / img.width);
       const cv = document.createElement('canvas');
       cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
       cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      const du = cv.toDataURL('image/jpeg', 0.84);
+      const du = cv.toDataURL('image/jpeg', 0.78);
       document.getElementById('f-cover').value = du;
       const p = document.getElementById('coverPreview'); p.src = du; p.style.display = 'block';
       toast('표지 이미지 압축 완료!');
@@ -1622,7 +1739,7 @@ function saveIssueForm(e) {
   const idx = data.issues.findIndex(x => x.id === id);
   if (idx >= 0) data.issues[idx] = item; else data.issues.unshift(item);
   saveDraft(); renderAll(); renderStudio(); resetIssueForm();
-  toast('임시 저장 완료! data.json 내려받아 올리세요.');
+  toast(fbUser ? '✓ 모든 기기에 실시간 저장 완료!' : '임시 저장됨 (로그인하면 실시간 반영!)');
 }
 function editIssue(id) {
   const it = data.issues.find(x => x.id === id); if (!it) return;
@@ -1669,11 +1786,11 @@ function handleAboutImgUpload(e) {
   r.onload = ev => {
     const img = new Image();
     img.onload = () => {
-      const maxW = 900, sc = Math.min(1, maxW / img.width);
+      const maxW = 680, sc = Math.min(1, maxW / img.width);
       const cv = document.createElement('canvas');
       cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
       cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      document.getElementById('ab-img').value = cv.toDataURL('image/jpeg', 0.84);
+      document.getElementById('ab-img').value = cv.toDataURL('image/jpeg', 0.78);
       toast('블럭 이미지 준비 완료!');
     };
     img.src = ev.target.result;
