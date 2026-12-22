@@ -44,6 +44,43 @@ img{display:block;max-width:100%}
 .view{display:none}
 .view.active{display:block}
 
+/* ── ENTRY SPLASH (SPLIT doodle · doodle + KNOCK SOUND & VIBRATION) ── */
+.splash{
+  position:fixed;inset:0;z-index:500;
+  background:#ffffff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2.6rem;padding:2rem;
+  transition:opacity .7s cubic-bezier(.22,.78,.22,1), visibility .7s ease;
+}
+.splash.entering .splash-logo{gap:0}
+.splash.entering .splash-half{transform:translateX(0) scale(1)}
+.splash.entering .splash-enter{opacity:0;transform:translateY(8px)}
+.splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-logo{
+  display:flex;align-items:center;justify-content:center;
+  gap:44px;
+  transition:gap .55s cubic-bezier(.22,.78,.22,1);
+  user-select:none;
+}
+.splash-half{
+  height:clamp(34px,6vw,54px);width:auto;display:block;
+  transition:transform .55s cubic-bezier(.22,.78,.22,1);
+}
+.splash-half-l{transform:translateX(-10px)}
+.splash-half-r{transform:translateX(10px)}
+.splash-enter{
+  padding:0.65rem 1.85rem;border-radius:999px;
+  border:1px solid var(--accent-light);background:#fff;
+  color:var(--text);font-family:var(--serif);font-size:0.95rem;
+  letter-spacing:0.16em;cursor:pointer;
+  transition:all .22s ease;
+}
+.splash-enter:hover{
+  background:var(--accent-pale);border-color:var(--accent);
+  transform:translateY(-1px);
+}
+.splash-enter:active{transform:scale(0.97)}
+
 /* ── HEADER ── */
 header{
   position:sticky;top:0;z-index:100;
@@ -56,14 +93,11 @@ header{
   display:flex;align-items:center;justify-content:space-between;
   gap:1rem;min-height:66px;
 }
-.brand{display:flex;align-items:baseline;gap:0.5rem;min-width:0}
-.brand-en{
-  font-family:var(--latin);font-style:italic;font-size:1rem;
-  color:var(--accent);white-space:nowrap;
-}
+.brand{display:flex;align-items:center;gap:0.6rem;min-width:0}
+.brand-logo{height:21px;width:auto;display:block;flex-shrink:0}
 .brand-ko{
-  font-family:var(--serif);font-size:1.15rem;font-weight:400;
-  letter-spacing:0.06em;white-space:nowrap;
+  font-family:var(--serif);font-size:1.05rem;font-weight:400;
+  letter-spacing:0.06em;white-space:nowrap;color:var(--sub);
 }
 nav{display:flex;align-items:center;gap:0.2rem;flex-wrap:nowrap}
 nav a{
@@ -186,18 +220,46 @@ nav a:hover{background:var(--accent-pale);color:var(--text)}
 .sec-title{font-family:var(--serif);font-size:1.35rem;font-weight:400}
 .sec-desc{font-size:0.82rem;color:var(--muted)}
 
-/* ── MANIFESTO ── */
-.manifesto{background:var(--accent-pale)}
+/* ── MANIFESTO (EDITORIAL CENTERPIECE) ── */
+.manifesto{
+  background:linear-gradient(180deg, #f5f9fb 0%, var(--accent-pale) 50%, #f5f9fb 100%);
+  padding:5rem 0 4.8rem;
+  text-align:center;
+}
+.manifesto .wrap{
+  max-width:680px;
+  display:flex;flex-direction:column;align-items:center;
+}
+.intro-lines{margin-bottom:0.2rem}
 .intro-lines p{
-  font-family:var(--serif);font-size:clamp(1.02rem,2.3vw,1.18rem);
-  font-weight:300;line-height:2.0;
+  font-family:var(--serif);
+  font-size:clamp(1.18rem,2.7vw,1.48rem);
+  font-weight:300;
+  line-height:2.05;
+  letter-spacing:0.02em;
+  color:var(--text);
 }
+.intro-lines p + p{margin-top:0.1rem}
 .doodle-arrow-note{
-  display:inline-block;margin:1.1rem 0 1.4rem;padding:0.35rem 0.72rem;
-  background:#fff;border:1px dashed var(--accent-light);border-radius:6px;
-  font-family:var(--serif);font-size:0.85rem;color:var(--sub);
+  display:inline-flex;align-items:center;gap:0.85rem;
+  margin:2.2rem 0 2.1rem;
+  font-family:var(--latin);font-style:italic;
+  font-size:0.96rem;letter-spacing:0.06em;color:var(--accent);
 }
-.mission-text{font-size:0.93rem;color:var(--sub);line-height:1.95;max-width:58ch;white-space:pre-line}
+.doodle-arrow-note::before,
+.doodle-arrow-note::after{
+  content:'';width:38px;height:1px;background:var(--accent-light);
+}
+.mission-text{
+  font-family:var(--serif);
+  font-size:0.95rem;font-weight:300;
+  color:var(--sub);
+  line-height:2.15;
+  letter-spacing:0.01em;
+  max-width:44ch;
+  margin:0 auto;
+  white-space:pre-line;
+}
 
 /* ── 4-CUT NOTE ── */
 .note-card{
@@ -399,7 +461,8 @@ footer{padding:2.4rem 0 3.2rem;background:var(--bg)}
 }
 @media (max-width:640px){
   .hdr{min-height:58px}
-  .brand-en{display:none}
+  .brand-logo{height:18px}
+  .brand-ko{display:none}
   nav a{padding:0.38rem 0.48rem;font-size:0.79rem}
   .audio-btn{width:30px;height:30px;margin-right:0.2rem}
   .hero-grid{grid-template-columns:1fr;gap:1.3rem}
@@ -416,6 +479,15 @@ footer{padding:2.4rem 0 3.2rem;background:var(--bg)}
 </head>
 <body>
 
+  <!-- Entry Splash Screen -->
+  <div class="splash" id="introSplash" role="dialog" aria-label="두드리기 입장 화면">
+    <div class="splash-logo" onclick="enterSite()" style="cursor:pointer">
+      <img class="splash-half splash-half-l" src="assets/logo-left.png" alt="doodle">
+      <img class="splash-half splash-half-r" src="assets/logo-right.png" alt="doodle">
+    </div>
+    <button class="splash-enter" type="button" onclick="enterSite()">두드리기</button>
+  </div>
+
   <!-- Hidden audio-only YouTube player host -->
   <div class="yt-audio-host" aria-hidden="true"><div id="ytAudioPlayer"></div></div>
 
@@ -423,7 +495,7 @@ footer{padding:2.4rem 0 3.2rem;background:var(--bg)}
   <header>
     <div class="wrap hdr">
       <a class="brand" href="#top" onclick="showView('reader')">
-        <span class="brand-en" id="hdr-brand">‘doodle doodle’</span>
+        <img class="brand-logo" src="assets/logo-full.png" alt="doodle doodle">
         <span class="brand-ko" id="hdr-title">두드리기</span>
       </a>
       <nav>
@@ -455,7 +527,6 @@ footer{padding:2.4rem 0 3.2rem;background:var(--bg)}
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker">4-cut listening note</div>
             <h2 class="sec-title">4컷 음악감상노트</h2>
           </div>
           <a class="btn btn-sm" id="btn-top-pdf" href="note.pdf" target="_blank" rel="noopener">양식 PDF 보기</a>
@@ -468,7 +539,6 @@ footer{padding:2.4rem 0 3.2rem;background:var(--bg)}
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <div class="sec-kicker">archive</div>
             <h2 class="sec-title">발행물 아카이브</h2>
           </div>
           <span class="sec-desc" id="archiveCount">0권</span>
@@ -498,7 +568,6 @@ footer{padding:2.4rem 0 3.2rem;background:var(--bg)}
     <div class="wrap studio-wrap">
       <div class="studio-head">
         <div>
-          <div class="sec-kicker">editor studio · no token needed</div>
           <h2 class="sec-title">《두드리기》 편집실</h2>
         </div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
@@ -777,6 +846,48 @@ function normalizeData(obj) {
   return merged;
 }
 
+/* ── ENTRY SPLASH (SOUND + HAPTIC + UNITE) ── */
+function playDoodleKnock() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    const notes = [
+      { t: 0.0, freq: 392 },
+      { t: 0.14, freq: 523.25 }
+    ];
+    notes.forEach(n => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(n.freq, now + n.t);
+      osc.frequency.exponentialRampToValueAtTime(n.freq * 0.88, now + n.t + 0.11);
+      gain.gain.setValueAtTime(0.001, now + n.t);
+      gain.gain.exponentialRampToValueAtTime(0.22, now + n.t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + n.t);
+      osc.stop(now + n.t + 0.18);
+    });
+  } catch (e) {}
+}
+
+let splashEntered = false;
+function enterSite() {
+  if (splashEntered) return;
+  splashEntered = true;
+  if (navigator.vibrate) {
+    try { navigator.vibrate([28, 48, 28]); } catch (e) {}
+  }
+  playDoodleKnock();
+  const el = document.getElementById('introSplash');
+  if (!el) return;
+  el.classList.add('entering');
+  setTimeout(() => { el.classList.add('hidden'); }, 580);
+}
+
 /* ── INIT ── */
 async function init() {
   try {
@@ -789,6 +900,11 @@ async function init() {
     if (draft) data = normalizeData(draft);
   }
   try { renderAll(); } catch (err) { console.error('renderAll error:', err); }
+  if (location.hash === '#studio' || location.hash.startsWith('#issue=')) {
+    const sp = document.getElementById('introSplash');
+    if (sp) sp.classList.add('hidden');
+    splashEntered = true;
+  }
   checkHashOpen();
   window.addEventListener('hashchange', checkHashOpen);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
@@ -841,8 +957,8 @@ function renderAll() {
 function renderSite() {
   const s = data.site || {};
   document.title = `${s.title || '두드리기'} — ${s.brand || 'doodle doodle'}`;
-  document.getElementById('hdr-brand').textContent = s.brand || '‘doodle doodle’';
-  document.getElementById('hdr-title').textContent = s.title || '두드리기';
+  const hdrTitle = document.getElementById('hdr-title');
+  if (hdrTitle) hdrTitle.textContent = s.title || '두드리기';
   document.getElementById('txt-intro-lines').innerHTML = toLines(s.introLines).map(l => `<p>${esc(l)}</p>`).join('');
   document.getElementById('txt-doodle-note').textContent = s.doodleNote || '';
   document.getElementById('txt-mission').textContent = s.mission || '';
