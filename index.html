@@ -7,25 +7,25 @@
 <meta name="description" content="비정기 독립 출판 웹진 《두드리기》 — 음악을 감상하고, 기록하고, 낙서합니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#ffffff;
-  --paper:#faf8f5;
-  --paper-line:#e6e1d9;
-  --text:#1c1d1f;
-  --sub:#5e6268;
-  --muted:#8f959c;
-  --accent:#7ea9b8;
-  --accent-soft:#eef5f7;
-  --accent-line:#c8dce3;
-  --ok:#1f7a53;
+  --text:#1a1a1a;
+  --sub:#555555;
+  --muted:#8f8f8f;
+  --accent:#8bb5c4;
+  --accent-light:#c8dde5;
+  --accent-lighter:#ddedf3;
+  --accent-pale:#eef5f8;
+  --border:#e6e6e6;
+  --ok:#27ae60;
   --err:#c0392b;
   --serif:'Noto Serif KR',Georgia,serif;
   --sans:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
   --latin:'IM Fell English',Georgia,serif;
-  --max:1060px;
+  --max:1040px;
 }
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
@@ -40,170 +40,141 @@ body{
 a{color:inherit;text-decoration:none}
 button,input,textarea,select{font:inherit;color:inherit}
 img{display:block;max-width:100%}
-
-.wrap{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.4rem}
 .view{display:none}
 .view.active{display:block}
 
 /* ── HEADER ── */
 header{
   position:sticky;top:0;z-index:100;
-  background:rgba(255,255,255,0.92);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--paper-line);
+  background:rgba(255,255,255,0.94);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
 }
 .hdr{
   display:flex;align-items:center;justify-content:space-between;
-  gap:1rem;min-height:64px;
+  gap:1rem;min-height:66px;
 }
-.brand{display:flex;align-items:baseline;gap:0.55rem;min-width:0}
+.brand{display:flex;align-items:baseline;gap:0.5rem;min-width:0}
 .brand-en{
   font-family:var(--latin);font-style:italic;font-size:1rem;
   color:var(--accent);white-space:nowrap;
 }
 .brand-ko{
-  font-family:var(--serif);font-size:1.15rem;font-weight:500;
+  font-family:var(--serif);font-size:1.15rem;font-weight:400;
   letter-spacing:0.06em;white-space:nowrap;
 }
-nav{display:flex;align-items:center;gap:0.25rem;flex-wrap:nowrap}
+nav{display:flex;align-items:center;gap:0.2rem;flex-wrap:nowrap}
 nav a{
-  padding:0.45rem 0.65rem;border-radius:8px;font-size:0.84rem;
+  padding:0.42rem 0.68rem;border-radius:7px;font-size:0.84rem;
   color:var(--sub);transition:background .15s,color .15s;white-space:nowrap;
 }
-nav a:hover{background:var(--paper);color:var(--text)}
+nav a:hover{background:var(--accent-pale);color:var(--text)}
+
+/* Minimal Play/Pause Audio Button directly left of nav items */
+.audio-btn{
+  width:32px;height:32px;border-radius:50%;
+  border:1px solid var(--accent-light);background:var(--bg);
+  color:var(--accent);display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;margin-right:0.35rem;flex-shrink:0;
+  transition:all .18s ease;font-size:0.72rem;line-height:1;
+}
+.audio-btn:hover{background:var(--accent-pale);border-color:var(--accent);color:var(--text)}
+.audio-btn.playing{
+  background:var(--accent);border-color:var(--accent);color:#fff;
+  box-shadow:0 0 0 3px var(--accent-lighter);
+}
+
+/* Invisible YouTube audio-only host */
+.yt-audio-host{
+  position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;
+  overflow:hidden;opacity:0;pointer-events:none;
+}
 
 /* ── BUTTONS ── */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:0.35rem;
-  padding:0.52rem 0.95rem;border-radius:8px;border:1px solid var(--paper-line);
-  background:#fff;color:var(--text);font-size:0.83rem;font-weight:400;
-  cursor:pointer;transition:background .15s,border-color .15s,transform .1s;
-  white-space:nowrap;
+  padding:0.48rem 0.9rem;border-radius:7px;border:1px solid var(--border);
+  background:#fff;color:var(--text);font-size:0.82rem;cursor:pointer;
+  transition:background .15s,border-color .15s;white-space:nowrap;
 }
-.btn:hover{background:var(--paper);border-color:#d2cbc0}
-.btn:active{transform:translateY(1px)}
-.btn-accent{background:var(--text);border-color:var(--text);color:#fff}
-.btn-accent:hover{background:#323539;border-color:#323539}
+.btn:hover{background:var(--accent-pale);border-color:var(--accent-light)}
+.btn-accent{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-accent:hover{background:#78a3b3;border-color:#78a3b3}
 .btn-danger{color:var(--err);border-color:#f0d2ce}
 .btn-danger:hover{background:#fdf2f0;border-color:#e5b5ae}
-.btn-sm{padding:0.36rem 0.72rem;font-size:0.78rem}
+.btn-sm{padding:0.34rem 0.7rem;font-size:0.78rem}
 
-/* ── TOP YOUTUBE PLAYLIST STRIP ── */
-.yt-strip{
-  padding:1.25rem 0 0.25rem;
-  background:var(--bg);
-}
-.yt-card{
-  background:var(--paper);
-  border:1px solid var(--paper-line);
-  border-radius:14px;
-  padding:0.75rem 0.9rem;
-}
-.yt-top{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:0.6rem;margin-bottom:0.55rem;
-}
-.yt-label{
-  font-family:var(--latin);font-style:italic;font-size:0.82rem;
-  color:var(--accent);letter-spacing:0.04em;
-}
-.yt-hint{font-size:0.74rem;color:var(--muted)}
-.yt-frame-wrap{
-  position:relative;width:100%;aspect-ratio:16 / 9;
-  max-height:360px;border-radius:10px;overflow:hidden;background:#000;
-}
-.yt-frame-wrap iframe{
-  display:block;width:100%;height:100%;border:0;
-}
-
-/* ── HERO (PINNED MAGAZINE BOOK COVER) ── */
-.hero{padding:2.2rem 0 2.6rem;border-bottom:1px solid var(--paper-line)}
+/* ── HERO (PINNED 3:4 MAGAZINE COVER · BOOK MOCKUP ON HOVER) ── */
+.hero{padding:3.2rem 0 3rem;border-bottom:1px solid var(--border)}
 .hero-grid{
-  display:grid;grid-template-columns:280px 1fr;gap:2.8rem;align-items:center;
+  display:grid;grid-template-columns:265px 1fr;gap:3rem;align-items:center;
 }
 .book-wrap{
-  perspective:1100px;
-  cursor:pointer;
-  padding:0.5rem 0.5rem 0.5rem 0;
+  perspective:1100px;cursor:pointer;padding:0.4rem 0.5rem 0.4rem 0;
 }
 .book-3d{
-  position:relative;
-  width:100%;
-  aspect-ratio:3 / 4;
+  position:relative;width:100%;aspect-ratio:3 / 4;
   transform-style:preserve-3d;
-  transform:rotateY(0deg) rotateX(0deg);
   transition:transform .48s cubic-bezier(.22,.78,.22,1), box-shadow .48s ease;
   border-radius:2px 6px 6px 2px;
-  box-shadow:0 14px 30px rgba(28,29,31,0.12), 0 2px 6px rgba(28,29,31,0.06);
-  background:var(--accent-soft);
+  box-shadow:0 14px 30px rgba(0,0,0,0.11), 0 2px 6px rgba(0,0,0,0.05);
+  background:var(--accent-light);
 }
-/* spine crease + glossy paper highlight */
 .book-3d::before{
   content:'';position:absolute;top:0;left:0;bottom:0;width:18px;z-index:2;
   pointer-events:none;border-radius:2px 0 0 2px;
-  background:linear-gradient(90deg,rgba(0,0,0,0.22) 0%,rgba(255,255,255,0.24) 28%,rgba(0,0,0,0.08) 42%,rgba(255,255,255,0.04) 70%,transparent 100%);
+  background:linear-gradient(90deg,rgba(0,0,0,0.22) 0%,rgba(255,255,255,0.24) 28%,rgba(0,0,0,0.07) 42%,transparent 100%);
   opacity:0;transition:opacity .45s ease;
 }
-/* right-side paper block thickness on hover */
 .book-3d::after{
   content:'';position:absolute;top:3px;right:-10px;bottom:3px;width:10px;
   pointer-events:none;border-radius:0 2px 2px 0;
-  background:repeating-linear-gradient(90deg,#f7f4ef 0px,#f7f4ef 2px,#e0dad0 2px,#e0dad0 3px);
+  background:repeating-linear-gradient(90deg,#f9f9f7 0px,#f9f9f7 2px,#e3e3de 2px,#e3e3de 3px);
   box-shadow:inset -1px 0 2px rgba(0,0,0,0.12);
   transform:rotateY(65deg);transform-origin:left center;
   opacity:0;transition:opacity .45s ease;
 }
 .book-wrap:hover .book-3d{
   transform:rotateY(-14deg) rotateX(3deg) translateY(-6px);
-  box-shadow:22px 26px 46px rgba(28,29,31,0.18), 4px 6px 12px rgba(28,29,31,0.08);
+  box-shadow:22px 24px 44px rgba(0,0,0,0.16), 4px 6px 12px rgba(0,0,0,0.07);
 }
 .book-wrap:hover .book-3d::before,
 .book-wrap:hover .book-3d::after{opacity:1}
-.book-cover-img{
-  width:100%;height:100%;object-fit:cover;
-  border-radius:2px 6px 6px 2px;
-  display:block;
-}
-.book-cover-blank{
-  width:100%;height:100%;border-radius:2px 6px 6px 2px;
-}
+.book-cover-img{width:100%;height:100%;object-fit:cover;border-radius:2px 6px 6px 2px}
+.book-cover-blank{width:100%;height:100%;border-radius:2px 6px 6px 2px}
 
 .hero-info{min-width:0;cursor:pointer}
 .hero-kicker{
   font-family:var(--latin);font-style:italic;font-size:0.86rem;
-  color:var(--accent);letter-spacing:0.04em;margin-bottom:0.45rem;
+  color:var(--accent);letter-spacing:0.04em;margin-bottom:0.5rem;
 }
 .hero-title{
-  font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.2rem);
-  font-weight:500;line-height:1.35;margin-bottom:0.65rem;
+  font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.15rem);
+  font-weight:400;line-height:1.38;margin-bottom:0.75rem;
   transition:opacity .15s;
 }
-.hero-info:hover .hero-title{opacity:0.72}
+.hero-info:hover .hero-title{opacity:0.7}
 .hero-summary{
-  font-size:0.95rem;color:var(--sub);max-width:48ch;line-height:1.8;
-  margin-bottom:1.1rem;
+  font-size:0.94rem;color:var(--sub);max-width:48ch;line-height:1.85;
+  margin-bottom:1.1rem;white-space:pre-line;
 }
-.hero-meta-row{
-  display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;
-  margin-bottom:0.6rem;
-}
+.hero-meta-row{display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.65rem}
 .meta-pill{
-  font-size:0.75rem;padding:0.2rem 0.58rem;border-radius:999px;
-  background:var(--paper);border:1px solid var(--paper-line);color:var(--sub);
+  font-size:0.74rem;padding:0.18rem 0.56rem;border-radius:999px;
+  background:var(--accent-pale);border:1px solid var(--accent-lighter);color:var(--sub);
 }
 .hero-subline{font-size:0.8rem;color:var(--muted)}
-.hero-switch{
-  display:flex;align-items:center;gap:0.4rem;margin-top:1.1rem;
-}
+.hero-switch{display:flex;align-items:center;gap:0.4rem;margin-top:1.1rem}
 .hero-dot{
   width:8px;height:8px;border-radius:50%;border:0;padding:0;
-  background:var(--paper-line);cursor:pointer;transition:background .15s,width .15s;
+  background:var(--border);cursor:pointer;transition:all .15s;
 }
-.hero-dot.active{width:22px;border-radius:999px;background:var(--text)}
+.hero-dot.active{width:22px;border-radius:999px;background:var(--accent)}
 
 /* ── SECTIONS ── */
-.section{padding:3.2rem 0;border-bottom:1px solid var(--paper-line)}
+.section{padding:3.4rem 0;border-bottom:1px solid var(--border)}
 .sec-head{
   display:flex;align-items:flex-end;justify-content:space-between;
   gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap;
@@ -212,49 +183,47 @@ nav a:hover{background:var(--paper);color:var(--text)}
   font-family:var(--latin);font-style:italic;font-size:0.82rem;
   color:var(--accent);letter-spacing:0.04em;margin-bottom:0.15rem;
 }
-.sec-title{font-family:var(--serif);font-size:1.35rem;font-weight:500}
-.sec-desc{font-size:0.83rem;color:var(--muted)}
+.sec-title{font-family:var(--serif);font-size:1.35rem;font-weight:400}
+.sec-desc{font-size:0.82rem;color:var(--muted)}
 
 /* ── MANIFESTO ── */
-.manifesto{background:var(--paper)}
+.manifesto{background:var(--accent-pale)}
 .intro-lines p{
-  font-family:var(--serif);font-size:clamp(1.02rem,2.4vw,1.2rem);
-  font-weight:300;line-height:2.0;margin-bottom:0.15rem;
+  font-family:var(--serif);font-size:clamp(1.02rem,2.3vw,1.18rem);
+  font-weight:300;line-height:2.0;
 }
 .doodle-arrow-note{
-  display:inline-block;margin:1.1rem 0 1.4rem;padding:0.35rem 0.7rem;
-  background:#fff;border:1px dashed var(--accent-line);border-radius:6px;
-  font-family:var(--serif);font-size:0.86rem;color:var(--sub);
+  display:inline-block;margin:1.1rem 0 1.4rem;padding:0.35rem 0.72rem;
+  background:#fff;border:1px dashed var(--accent-light);border-radius:6px;
+  font-family:var(--serif);font-size:0.85rem;color:var(--sub);
 }
-.mission-text{
-  font-size:0.93rem;color:var(--sub);line-height:1.95;max-width:60ch;
-}
+.mission-text{font-size:0.93rem;color:var(--sub);line-height:1.95;max-width:58ch;white-space:pre-line}
 
 /* ── 4-CUT NOTE ── */
 .note-card{
-  background:var(--paper);border:1px solid var(--paper-line);
-  border-radius:14px;padding:1.35rem;
+  background:var(--accent-pale);border:1px solid var(--accent-lighter);
+  border-radius:12px;padding:1.4rem;
 }
 .note-card-head{
   display:flex;align-items:baseline;justify-content:space-between;
   gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;
-  padding-bottom:0.7rem;border-bottom:1px solid var(--paper-line);
+  padding-bottom:0.7rem;border-bottom:1px solid var(--accent-light);
 }
-.note-album{font-family:var(--serif);font-size:1.05rem;font-weight:500}
+.note-album{font-family:var(--serif);font-size:1.06rem;font-weight:400}
 .note-meta{font-size:0.78rem;color:var(--muted)}
 .cuts{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem}
 .cut{
-  background:#fff;border:1px solid var(--paper-line);border-radius:10px;
+  background:#fff;border:1px solid var(--border);border-radius:10px;
   padding:0.95rem 0.9rem;min-height:112px;display:flex;flex-direction:column;gap:0.4rem;
 }
-.cut.empty{
-  border-style:dashed;border-color:var(--accent-line);background:var(--accent-soft);
-}
-.cut-num{
-  font-family:var(--latin);font-style:italic;font-size:0.78rem;color:var(--accent);
-}
+.cut.empty{border-style:dashed;border-color:var(--accent-light);background:#fafdfe}
+.cut-num{font-family:var(--latin);font-style:italic;font-size:0.78rem;color:var(--accent)}
 .cut-text{font-size:0.84rem;line-height:1.65;color:var(--text)}
-.cut.empty .cut-text{color:var(--sub);font-style:italic}
+.cut.empty .cut-text{color:var(--muted);font-style:italic}
+.note-lyric{
+  margin-top:0.9rem;font-family:var(--serif);font-style:italic;
+  font-size:0.84rem;color:var(--sub);text-align:right;
+}
 
 /* ── ARCHIVE (VERTICAL 3:4 COVERS · NO TEXT ON COVER) ── */
 .archive-tools{
@@ -263,61 +232,51 @@ nav a:hover{background:var(--paper);color:var(--text)}
 }
 .chip-row{display:flex;gap:0.4rem;flex-wrap:wrap}
 .chip{
-  padding:0.35rem 0.8rem;border-radius:999px;border:1px solid var(--paper-line);
-  background:#fff;font-size:0.8rem;color:var(--sub);cursor:pointer;
-  transition:all .15s;
+  padding:0.34rem 0.8rem;border-radius:999px;border:1px solid var(--border);
+  background:#fff;font-size:0.8rem;color:var(--sub);cursor:pointer;transition:all .15s;
 }
-.chip:hover{border-color:#ccc5b9;color:var(--text)}
-.chip.active{background:var(--text);border-color:var(--text);color:#fff}
+.chip:hover{border-color:var(--accent-light);color:var(--text)}
+.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .search-input{
-  padding:0.42rem 0.8rem;border-radius:8px;border:1px solid var(--paper-line);
-  background:var(--paper);font-size:0.82rem;min-width:210px;
+  padding:0.42rem 0.8rem;border-radius:8px;border:1px solid var(--border);
+  background:#fff;font-size:0.82rem;min-width:210px;
 }
-.search-input:focus{outline:none;border-color:var(--accent);background:#fff}
+.search-input:focus{outline:none;border-color:var(--accent)}
 
-.archive-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 1.25rem;
-}
+.archive-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem 1.25rem}
 .card{cursor:pointer;min-width:0}
 .card-cover-box{
   position:relative;width:100%;aspect-ratio:3 / 4;
-  border-radius:4px 6px 6px 4px;overflow:hidden;
-  border:1px solid var(--paper-line);
-  background:var(--accent-soft);
+  border-radius:3px 6px 6px 3px;overflow:hidden;
+  border:1px solid var(--border);background:var(--accent-light);
   margin-bottom:0.7rem;
-  box-shadow:0 4px 12px rgba(28,29,31,0.06);
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
   transition:transform .28s ease, box-shadow .28s ease;
 }
-.card:hover .card-cover-box{
-  transform:translateY(-4px);
-  box-shadow:0 12px 26px rgba(28,29,31,0.12);
-}
+.card:hover .card-cover-box{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,0.12)}
 .card-cover-box img{width:100%;height:100%;object-fit:cover}
-.card-body{padding:0 0.1rem}
 .card-kicker{
-  display:flex;align-items:center;justify-content:space-between;gap:0.4rem;
-  font-size:0.73rem;color:var(--muted);margin-bottom:0.2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:0.72rem;color:var(--muted);margin-bottom:0.18rem;
 }
 .card-cat{color:var(--accent);font-weight:500}
 .card-title{
-  font-family:var(--serif);font-size:0.98rem;font-weight:500;
-  line-height:1.42;margin-bottom:0.35rem;
-  transition:opacity .15s;
+  font-family:var(--serif);font-size:0.97rem;font-weight:400;
+  line-height:1.42;margin-bottom:0.35rem;transition:opacity .15s;
 }
 .card:hover .card-title{opacity:0.7}
 .card-artists{display:flex;gap:0.28rem;flex-wrap:wrap}
 .artist-chip{
-  font-size:0.71rem;color:var(--sub);background:var(--paper);
-  padding:0.12rem 0.45rem;border-radius:4px;
+  font-size:0.71rem;color:var(--sub);background:var(--accent-pale);
+  padding:0.12rem 0.46rem;border-radius:4px;
 }
 .empty-box{
-  grid-column:1/-1;text-align:center;padding:3rem 1rem;
-  border:1px dashed var(--paper-line);border-radius:12px;
-  color:var(--muted);font-size:0.88rem;
+  grid-column:1/-1;text-align:center;padding:2.8rem 1rem;
+  border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:0.86rem;
 }
 
-/* ── FOOTER (CLEAN · NO SUBSCRIBE · NO FREE SUBMISSION TEXT) ── */
-footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
+/* ── FOOTER (NO SUBSCRIBE · NO FREE SUBMISSION TEXT) ── */
+footer{padding:2.4rem 0 3.2rem;background:var(--bg)}
 .footer-links{
   display:flex;justify-content:center;gap:0.9rem;flex-wrap:wrap;
   font-size:0.82rem;color:var(--sub);
@@ -325,24 +284,23 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
 .footer-links a{text-decoration:underline;text-underline-offset:3px}
 .footer-bottom{
   text-align:center;font-size:0.73rem;color:var(--muted);
-  margin-top:0.85rem;user-select:none;cursor:default;
+  margin-top:0.85rem;white-space:pre-line;user-select:none;cursor:default;
 }
 
 /* ── STUDIO VIEW ── */
-.studio-wrap{padding:2rem 0 4rem}
+.studio-wrap{padding:2.2rem 0 4rem}
 .studio-head{
   display:flex;align-items:flex-end;justify-content:space-between;
-  gap:1rem;flex-wrap:wrap;padding-bottom:1.1rem;
-  border-bottom:1px solid var(--paper-line);margin-bottom:1.3rem;
+  gap:1rem;flex-wrap:wrap;padding-bottom:1.1rem;border-bottom:1px solid var(--border);margin-bottom:1.3rem;
 }
 .studio-note{
-  background:var(--accent-soft);border:1px solid var(--accent-line);
+  background:var(--accent-pale);border:1px solid var(--accent-light);
   border-radius:10px;padding:0.85rem 1rem;font-size:0.82rem;
   color:var(--sub);line-height:1.7;margin-bottom:1.3rem;
 }
 .studio-note strong{color:var(--text);font-weight:500}
 .studio-tabs{
-  display:flex;gap:0.4rem;border-bottom:1px solid var(--paper-line);
+  display:flex;gap:0.4rem;border-bottom:1px solid var(--border);
   margin-bottom:1.4rem;overflow-x:auto;
 }
 .s-tab{
@@ -350,93 +308,76 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
   border-bottom:2px solid transparent;font-size:0.85rem;color:var(--sub);
   cursor:pointer;white-space:nowrap;
 }
-.s-tab.active{color:var(--text);border-bottom-color:var(--text);font-weight:500}
+.s-tab.active{color:var(--text);border-bottom-color:var(--accent);font-weight:500}
 .s-panel{display:none}
 .s-panel.active{display:block}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.9rem}
-.field{display:flex;flex-direction:column;gap:0.32rem}
+.field{display:flex;flex-direction:column;gap:0.3rem}
 .field.full{grid-column:1/-1}
-.field label{font-size:0.78rem;color:var(--sub);font-weight:400}
+.field label{font-size:0.78rem;color:var(--sub)}
 .field input,.field textarea,.field select{
-  padding:0.56rem 0.75rem;border:1px solid var(--paper-line);
+  padding:0.54rem 0.75rem;border:1px solid var(--border);
   border-radius:8px;background:#fff;font-size:0.86rem;line-height:1.5;
 }
-.field textarea{resize:vertical;min-height:92px}
-.field input:focus,.field textarea:focus,.field select:focus{
-  outline:none;border-color:var(--accent);
-}
+.field textarea{resize:vertical;min-height:90px}
+.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent)}
 .upload-box{
-  display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;
-  padding:0.65rem 0.75rem;border:1px dashed var(--accent-line);
-  border-radius:8px;background:var(--paper);
+  display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;
+  padding:0.65rem 0.75rem;border:1px dashed var(--accent-light);
+  border-radius:8px;background:var(--accent-pale);
 }
 .upload-preview{
-  width:48px;height:64px;border-radius:4px;object-fit:cover;
-  border:1px solid var(--paper-line);background:#fff;flex-shrink:0;
+  width:46px;height:62px;border-radius:4px;object-fit:cover;
+  border:1px solid var(--border);background:#fff;flex-shrink:0;
 }
-.check-line{
-  display:inline-flex;align-items:center;gap:0.45rem;
-  font-size:0.84rem;color:var(--text);cursor:pointer;padding-top:0.25rem;
-}
-.s-list{margin-top:1.8rem;border-top:1px solid var(--paper-line);padding-top:1.1rem}
+.check-line{display:inline-flex;align-items:center;gap:0.45rem;font-size:0.84rem;cursor:pointer}
+.s-list{margin-top:1.7rem;border-top:1px solid var(--border);padding-top:1.1rem}
 .s-row{
   display:flex;align-items:center;justify-content:space-between;gap:0.8rem;
-  padding:0.78rem 0.9rem;border:1px solid var(--paper-line);
-  border-radius:10px;background:#fff;margin-bottom:0.55rem;flex-wrap:wrap;
+  padding:0.76rem 0.9rem;border:1px solid var(--border);
+  border-radius:9px;background:#fff;margin-bottom:0.55rem;flex-wrap:wrap;
 }
-.s-row-title{font-family:var(--serif);font-size:0.93rem;font-weight:500}
+.s-row-title{font-family:var(--serif);font-size:0.93rem}
 .s-row-sub{font-size:0.76rem;color:var(--muted)}
 .s-row-acts{display:flex;gap:0.35rem}
-.cat-manage-row{
-  display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;
-}
-.cat-manage-row input{
-  flex:1;padding:0.48rem 0.7rem;border:1px solid var(--paper-line);
-  border-radius:8px;font-size:0.85rem;
-}
+.cat-manage-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem}
+.cat-manage-row input{flex:1;padding:0.48rem 0.7rem;border:1px solid var(--border);border-radius:8px;font-size:0.85rem}
 
-/* ── READER POPUP MODAL (YOUTUBE + INLINE PDF VIEWER) ── */
+/* ── POPUP MODAL (YOUTUBE FULL ALBUM + INLINE PDF VIEWER) ── */
 .modal-bg{
   display:none;position:fixed;inset:0;z-index:200;
-  background:rgba(20,21,23,0.62);backdrop-filter:blur(4px);
+  background:rgba(20,21,23,0.58);backdrop-filter:blur(4px);
   padding:1.25rem;overflow-y:auto;
 }
 .modal-bg.open{display:flex;align-items:flex-start;justify-content:center}
 .modal{
-  background:#fff;width:100%;max-width:860px;border-radius:16px;
-  overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.28);
-  margin:auto 0;
+  background:#fff;width:100%;max-width:860px;border-radius:14px;
+  overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.26);margin:auto 0;
 }
 .modal-head{
-  padding:1.25rem 1.4rem;border-bottom:1px solid var(--paper-line);
+  padding:1.2rem 1.4rem;border-bottom:1px solid var(--border);
   display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;
-  background:var(--paper);
+  background:var(--accent-pale);
 }
 .modal-close{
-  width:34px;height:34px;border-radius:50%;border:1px solid var(--paper-line);
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--border);
   background:#fff;cursor:pointer;font-size:1.05rem;flex-shrink:0;
 }
-.modal-close:hover{background:var(--paper)}
-.modal-body{padding:1.5rem 1.4rem 1.8rem}
+.modal-body{padding:1.4rem 1.4rem 1.8rem}
 .modal-yt-wrap{
   position:relative;width:100%;aspect-ratio:16 / 9;
-  border-radius:10px;overflow:hidden;background:#000;margin-bottom:1.35rem;
+  border-radius:10px;overflow:hidden;background:#000;margin-bottom:1.25rem;
 }
 .modal-yt-wrap iframe{width:100%;height:100%;border:0;display:block}
-.modal-meta-chips{
-  display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:1rem;
-}
+.modal-meta-chips{display:flex;gap:0.35rem;flex-wrap:wrap;margin-bottom:0.95rem}
 .modal-essay{
-  font-family:var(--serif);font-size:0.95rem;line-height:2.0;
-  white-space:pre-line;color:var(--text);margin-bottom:1.5rem;
+  font-family:var(--serif);font-size:0.94rem;line-height:2.0;
+  white-space:pre-line;color:var(--text);margin-bottom:1.4rem;
 }
-.pdf-viewer-box{
-  border:1px solid var(--paper-line);border-radius:10px;overflow:hidden;
-  background:var(--paper);
-}
+.pdf-viewer-box{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--accent-pale)}
 .pdf-viewer-bar{
   display:flex;align-items:center;justify-content:space-between;
-  padding:0.55rem 0.9rem;border-bottom:1px solid var(--paper-line);
+  padding:0.52rem 0.9rem;border-bottom:1px solid var(--border);
   font-size:0.78rem;color:var(--sub);
 }
 .pdf-viewer-bar a{text-decoration:underline;text-underline-offset:3px;color:var(--text)}
@@ -445,21 +386,22 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
 /* ── TOAST ── */
 .toast{
   position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%) translateY(12px);
-  background:var(--text);color:#fff;padding:0.58rem 1.1rem;border-radius:999px;
+  background:var(--text);color:#fff;padding:0.55rem 1.1rem;border-radius:999px;
   font-size:0.82rem;opacity:0;pointer-events:none;transition:all .2s;z-index:300;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ── RESPONSIVE ── */
 @media (max-width:900px){
-  .hero-grid{grid-template-columns:220px 1fr;gap:1.8rem}
+  .hero-grid{grid-template-columns:220px 1fr;gap:2rem}
   .archive-grid{grid-template-columns:repeat(3,1fr)}
   .cuts{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
   .hdr{min-height:58px}
   .brand-en{display:none}
-  nav a{padding:0.4rem 0.5rem;font-size:0.8rem}
+  nav a{padding:0.38rem 0.48rem;font-size:0.79rem}
+  .audio-btn{width:30px;height:30px;margin-right:0.2rem}
   .hero-grid{grid-template-columns:1fr;gap:1.3rem}
   .book-wrap{max-width:240px;margin:0 auto}
   .hero-info{text-align:center}
@@ -474,14 +416,18 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
 </head>
 <body>
 
+  <!-- Hidden audio-only YouTube player host -->
+  <div class="yt-audio-host" aria-hidden="true"><div id="ytAudioPlayer"></div></div>
+
   <!-- HEADER -->
   <header>
     <div class="wrap hdr">
       <a class="brand" href="#top" onclick="showView('reader')">
-        <span class="brand-en" id="hdr-brand">doodle doodle</span>
+        <span class="brand-en" id="hdr-brand">‘doodle doodle’</span>
         <span class="brand-ko" id="hdr-title">두드리기</span>
       </a>
       <nav>
+        <button class="audio-btn" id="audioToggleBtn" type="button" onclick="toggleAudio()" title="플레이리스트 재생/정지" aria-label="플레이리스트 재생/정지">▶</button>
         <a href="#archive" onclick="showView('reader')">아카이브</a>
         <a href="#note4" onclick="showView('reader')">4컷 노트</a>
         <a href="https://u-nha.blogspot.com" target="_blank" rel="noopener">u-nha</a>
@@ -491,35 +437,12 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
 
   <!-- READER VIEW -->
   <main class="view active" id="view-reader">
-    <!-- TOP YOUTUBE PLAYLIST PLAYER -->
-    <section class="yt-strip">
-      <div class="wrap">
-        <div class="yt-card">
-          <div class="yt-top">
-            <span class="yt-label">now playing · playlist</span>
-            <span class="yt-hint">재생 버튼 한 번으로 전체 듣기</span>
-          </div>
-          <div class="yt-frame-wrap">
-            <iframe
-              id="topYtFrame"
-              src="https://www.youtube.com/embed/Xm87illpTJw"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-              title="YouTube Playlist"></iframe>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PINNED MAGAZINE HERO (3:4 BOOK MOCKUP ON HOVER) -->
     <section class="hero" id="top">
       <div class="wrap">
         <div class="hero-grid" id="heroGrid"></div>
       </div>
     </section>
 
-    <!-- MANIFESTO -->
     <section class="section manifesto">
       <div class="wrap">
         <div class="intro-lines" id="txt-intro-lines"></div>
@@ -528,7 +451,6 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
       </div>
     </section>
 
-    <!-- 4-CUT NOTE -->
     <section class="section" id="note4">
       <div class="wrap">
         <div class="sec-head">
@@ -542,7 +464,6 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
       </div>
     </section>
 
-    <!-- ARCHIVE (BOARD / VERTICAL COVERS) -->
     <section class="section" id="archive" style="border-bottom:0">
       <div class="wrap">
         <div class="sec-head">
@@ -560,7 +481,6 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
       </div>
     </section>
 
-    <!-- CLEAN FOOTER -->
     <footer>
       <div class="wrap">
         <div class="footer-links">
@@ -568,12 +488,12 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
           <span>·</span>
           <a id="footPdfLink" href="note.pdf" target="_blank" rel="noopener">청음노트 PDF</a>
         </div>
-        <div class="footer-bottom" id="txt-footer-bottom" onclick="handleSecretTap()" title=""></div>
+        <div class="footer-bottom" id="txt-footer-bottom" onclick="handleSecretTap()"></div>
       </div>
     </footer>
   </main>
 
-  <!-- STUDIO VIEW (HIDDEN: #studio or 5x tap copyright) -->
+  <!-- STUDIO VIEW (#studio or 5x tap Copyright) -->
   <main class="view" id="view-studio">
     <div class="wrap studio-wrap">
       <div class="studio-head">
@@ -590,16 +510,15 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
       </div>
 
       <div class="studio-note">
-        <strong>간단 발행법:</strong> ① 표지 이미지는 압축해서 <code>data.json</code>에 바로 저장돼요. ② PDF를 선택하면 미리보기와 경로(<code>pdfs/파일명.pdf</code>)가 자동 세팅돼요. ③ 수정이 끝나면 <strong><code>data.json 내려받기</code></strong> → GitHub 레포에 덮어쓰기(새 PDF가 있으면 <code>pdfs/</code> 폴더에 함께 올리기) → Commit &amp; Push 하면 끝!
+        <strong>간단 발행법:</strong> ① 표지 이미지는 압축해서 <code>data.json</code>에 바로 저장돼요. ② PDF 선택 시 즉시 미리보기 + <code>pdfs/파일명.pdf</code> 경로가 자동 세팅돼요. ③ 수정 후 <strong><code>data.json 내려받기</code></strong> → GitHub Desktop 폴더 덮어쓰기(새 PDF는 <code>pdfs/</code> 폴더에 함께 넣기) → Commit &amp; Push!
       </div>
 
       <div class="studio-tabs">
         <button class="s-tab active" type="button" onclick="switchStudioTab('issues', this)">게시판 · 발행물 관리</button>
         <button class="s-tab" type="button" onclick="switchStudioTab('cats', this)">카테고리 관리</button>
-        <button class="s-tab" type="button" onclick="switchStudioTab('site', this)">홈 문구 · 플레이리스트</button>
+        <button class="s-tab" type="button" onclick="switchStudioTab('site', this)">홈 문구 · 배경음</button>
       </div>
 
-      <!-- TAB: ISSUES -->
       <section class="s-panel active" id="st-issues">
         <form class="form-grid" onsubmit="saveIssueForm(event)">
           <input type="hidden" id="f-id">
@@ -610,35 +529,35 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
           <div class="field"><label>표지 배경색 (이미지 없을 때)</label><input id="f-tone" type="color" value="#b0cdd8"></div>
 
           <div class="field full">
-            <label>표지 이미지 직접 업로드 (세로 3:4 잡지 비율 추천 · 텍스트 없는 이미지!)</label>
+            <label>표지 이미지 직접 업로드 (세로 3:4 잡지 비율 · 텍스트 없는 이미지)</label>
             <div class="upload-box">
               <img class="upload-preview" id="coverPreview" alt="" style="display:none">
               <input type="file" id="f-cover-file" accept="image/*" onchange="handleCoverUpload(event)">
-              <input type="text" id="f-cover" placeholder="또는 이미지 URL/경로 (예: covers/vol01.jpg)" style="flex:1;min-width:180px">
-              <button class="btn btn-sm" type="button" onclick="clearCover()">표지 비우기</button>
+              <input type="text" id="f-cover" placeholder="또는 이미지 경로/URL" style="flex:1;min-width:180px">
+              <button class="btn btn-sm" type="button" onclick="clearCover()">비우기</button>
             </div>
           </div>
 
           <div class="field full">
-            <label>PDF 파일 선택 (다운로드 없이 팝업 내장 뷰어로 표시)</label>
+            <label>PDF 파일 선택 (다운로드 없이 팝업 내장 뷰어 표시)</label>
             <div class="upload-box">
               <input type="file" id="f-pdf-file" accept=".pdf,application/pdf" onchange="handlePdfPick(event)">
               <input type="text" id="f-pdf" placeholder="예: pdfs/ep01.pdf 또는 note.pdf" style="flex:1;min-width:180px">
             </div>
-            <span class="sec-desc" id="pdfPickHint">실사이트 반영 시 선택한 PDF 파일을 GitHub 레포의 <code>pdfs/</code> 폴더에 같은 이름으로 올려 주세요.</span>
+            <span class="sec-desc" id="pdfPickHint">실사이트 반영 시 해당 PDF를 레포 <code>pdfs/</code> 폴더에 같은 이름으로 올려 주세요.</span>
           </div>
 
           <div class="field full">
-            <label>YouTube Full Album 영상 링크 (선택 · 팝업에서 바로 재생)</label>
-            <input id="f-youtube" placeholder="예: https://www.youtube.com/watch?v=... 또는 youtu.be/...">
+            <label>YouTube Full Album 링크 (선택 · 팝업에서 바로 재생)</label>
+            <input id="f-youtube" placeholder="https://www.youtube.com/watch?v=...">
           </div>
 
-          <div class="field"><label>주요 아티스트 / 메타 (쉼표 , 로 구분)</label><input id="f-meta" placeholder="예: SUMIN, SLOM, 이소라"></div>
-          <div class="field"><label>태그 (쉼표 , 로 구분)</label><input id="f-tags" placeholder="예: DinnerMode, 음감노트, 2026"></div>
-          <div class="field full"><label>한 줄 소개</label><input id="f-summary" placeholder="상단 고정 영역이나 목록에 짧게 보일 설명"></div>
-          <div class="field full"><label>본문 메모 (선택 · 줄바꿈 유지)</label><textarea id="f-essay" rows="5" placeholder="PDF 외에 팝업에서 같이 보여줄 짧은 서문/글"></textarea></div>
+          <div class="field"><label>주요 아티스트 / 메타 (쉼표 , 로 구분)</label><input id="f-meta" placeholder="SUMIN, SLOM, 이소라"></div>
+          <div class="field"><label>태그 (쉼표 , 로 구분)</label><input id="f-tags" placeholder="DinnerMode, 음감노트"></div>
+          <div class="field full"><label>한 줄 소개</label><input id="f-summary" placeholder="상단 고정 영역 설명"></div>
+          <div class="field full"><label>본문 메모 (선택 · 줄바꿈 유지)</label><textarea id="f-essay" rows="5" placeholder="팝업에서 함께 보일 짧은 글"></textarea></div>
           <div class="field full">
-            <label class="check-line"><input type="checkbox" id="f-pinned"> 최상단 고정 포스트(책 목업)로 올리기</label>
+            <label class="check-line"><input type="checkbox" id="f-pinned"> 최상단 고정 포스트(3D 책 목업)로 올리기</label>
           </div>
           <div class="field full" style="flex-direction:row;gap:0.5rem;flex-wrap:wrap">
             <button class="btn btn-accent" type="submit" id="f-submit">발행물 저장</button>
@@ -648,36 +567,32 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
         <div class="s-list" id="st-issue-list"></div>
       </section>
 
-      <!-- TAB: CATEGORIES -->
       <section class="s-panel" id="st-cats">
-        <div class="studio-note" style="margin-bottom:1rem">
-          카테고리 이름을 바꾸면 해당 카테고리에 속한 발행물 이름도 자동으로 함께 바뀌어요!
-        </div>
+        <div class="studio-note" style="margin-bottom:1rem">카테고리 이름을 바꾸면 해당 발행물 카테고리도 함께 자동 변경돼요.</div>
         <div id="catManageList"></div>
         <div style="display:flex;gap:0.5rem;margin-top:0.8rem">
-          <input id="newCatInput" placeholder="새 카테고리 이름 (예: 에세이, 콘서트)" style="flex:1;padding:0.5rem 0.75rem;border:1px solid var(--paper-line);border-radius:8px;font-size:0.85rem">
+          <input id="newCatInput" placeholder="새 카테고리 이름" style="flex:1;padding:0.5rem 0.75rem;border:1px solid var(--border);border-radius:8px;font-size:0.85rem">
           <button class="btn btn-accent" type="button" onclick="addCategory()">추가</button>
         </div>
       </section>
 
-      <!-- TAB: SITE SETTINGS -->
       <section class="s-panel" id="st-site">
         <form class="form-grid" onsubmit="saveSiteForm(event)">
           <div class="field"><label>영문 서브 타이틀</label><input id="s-brand"></div>
           <div class="field"><label>한글 타이틀</label><input id="s-title"></div>
-          <div class="field full"><label>최상단 YouTube 플레이리스트 링크</label><input id="s-top-yt" placeholder="https://www.youtube.com/watch?v=Xm87illpTJw"></div>
+          <div class="field full"><label>상단 배경음 YouTube 링크 (오디오 전용 재생/정지 버튼)</label><input id="s-top-yt" placeholder="https://www.youtube.com/watch?v=Xm87illpTJw"></div>
           <div class="field full"><label>메인 인트로 문장 (줄당 1문장)</label><textarea id="s-intro" rows="3"></textarea></div>
           <div class="field full"><label>중간 짧은 메모</label><input id="s-doodle"></div>
           <div class="field full"><label>소개 문단</label><textarea id="s-mission" rows="3"></textarea></div>
           <div class="field"><label>기본 PDF 경로</label><input id="s-pdf" placeholder="note.pdf"></div>
-          <div class="field"><label>푸터 카피라이트 (5번 클릭 = 편집실)</label><input id="s-footer"></div>
+          <div class="field"><label>푸터 카피라이트 (5번 클릭 = 편집실)</label><textarea id="s-footer" rows="2"></textarea></div>
           <div class="field full"><button class="btn btn-accent" type="submit">홈 문구 저장</button></div>
         </form>
       </section>
     </div>
   </main>
 
-  <!-- READER POPUP MODAL -->
+  <!-- POPUP MODAL -->
   <div class="modal-bg" id="readerModal" onclick="if(event.target===this) closeModal()">
     <div class="modal">
       <div class="modal-head">
@@ -705,48 +620,123 @@ footer{padding:2.4rem 0 3.2rem;background:var(--paper)}
 
   <div class="toast" id="toast"></div>
 
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const DEFAULT_TOP_YT = 'https://www.youtube.com/watch?v=Xm87illpTJw';
 
 const DEFAULT_DATA = {
   version: 3,
   site: {
-    brand: 'doodle doodle',
+    brand: '‘doodle doodle’',
     title: '두드리기',
     topYoutube: DEFAULT_TOP_YT,
-    introLines: [
-      '음악을 감상하고 기록하는 것은,',
-      '나만의 낭만으로 세상을 두드리는 것.',
-      '함께 듣고, 쓰고, 낙서해 봐요.'
-    ],
-    doodleNote: '두드리기는 비정기 독립 출판 웹진입니다.',
-    mission: '좋아하는 앨범을 여러 번 들으며 가사, 소리, 제작의 맥락을 나만의 언어로 기록합니다.',
+    introLines: '우리는 음악을 감상합니다\n우리는 음악을 기록합니다\n우리는 음악을 낙서합니다',
+    doodleNote: '‘Doodle’ → “두드리기”',
+    mission: '비정기 독립 출판물 《두드리기》는\n음악을 감상하고 기록하며\n일상과 연결 짓습니다',
     defaultPdf: 'note.pdf',
-    footerBottom: '© 두드리기 doodle doodle · all rights reserved'
+    footerBottom: '비정기 독립 출판 웹진 · u-nha.blogspot.com\nCopyright © 2026 Seulki Solène Woo. All rights reserved.'
   },
   categories: ['음감노트', '도슨트', '인터뷰', '기고'],
   sampleNote: {
-    album: '4컷 음악감상노트 — 예시',
-    meta: '기억이 변할 여백을 남기는 청음 기록법',
+    title: '롤러코스터 《일상다반사》 2000',
+    sub: '수록곡 11개 · 45:49',
     cuts: [
-      { label: 'Cut 01 · 첫인상', text: '처음 재생했을 때 공간에 번진 공기와 질감.', empty: false },
-      { label: 'Cut 02 · 반복 구간', text: '유독 멈춰 다시 들은 악기·보컬·리듬.', empty: false },
-      { label: 'Cut 03 · 맥락과 단서', text: '크레딧·인터뷰·리뷰를 보며 바뀐 시선.', empty: false },
-      { label: 'Cut 04 · 비워 둔 칸', text: '미래의 내 마음이 변할 때 채우기 위해 남겨 둡니다.', empty: true }
-    ]
+      { n: '1컷 · 즉석 감상', text: '들떠있던 동화 같은 연예인 얘기, 허상, 유행이 아니라 정말 내 얘기를 해준다.' },
+      { n: '2–3컷 · 개인 감상', text: '도시의 밤공기와 습도까지 함께 녹음된 것 같다.' },
+      { n: '3–4컷 · 정보 · 계보', text: '조원선·이상순·지누. 애시드 재즈와 일렉트로니카의 질감.' },
+      { n: '4컷 · 미래의 나를 위한 빈칸', text: '', blank: true }
+    ],
+    lyric: ''
   },
   issues: []
 };
 
-let data = structuredClone(DEFAULT_DATA);
+let data = JSON.parse(JSON.stringify(DEFAULT_DATA));
 let activeCat = '전체';
 let heroIdx = 0;
-let sessionPdfBlobUrls = {}; // temporary local preview URLs during current editing session
+let sessionPdfBlobUrls = {};
 
+/* ── HIDDEN YOUTUBE AUDIO PLAYER ── */
+let ytPlayer = null;
+let ytReady = false;
+let audioPlaying = false;
+let pendingPlay = false;
+
+function extractYouTubeId(url) {
+  const u = String(url || '').trim();
+  const m1 = u.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+  const m2 = u.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+  const m3 = u.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})/);
+  const m4 = u.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/);
+  return (m1 && m1[1]) || (m2 && m2[1]) || (m3 && m3[1]) || (m4 && m4[1]) || '';
+}
+
+function toYouTubeEmbed(url) {
+  const id = extractYouTubeId(url);
+  return id ? `https://www.youtube.com/embed/${id}` : '';
+}
+
+function onYouTubeIframeAPIReady() {
+  const vid = extractYouTubeId((data.site && data.site.topYoutube) || DEFAULT_TOP_YT) || 'Xm87illpTJw';
+  try {
+    ytPlayer = new YT.Player('ytAudioPlayer', {
+      height: '1',
+      width: '1',
+      videoId: vid,
+      playerVars: { autoplay: 0, controls: 0, playsinline: 1, loop: 1, playlist: vid },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          if (pendingPlay) { pendingPlay = false; ytPlayer.playVideo(); }
+        },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING) setAudioUI(true);
+          else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) setAudioUI(false);
+        }
+      }
+    });
+  } catch (e) {}
+}
+
+function setAudioUI(playing) {
+  audioPlaying = playing;
+  const btn = document.getElementById('audioToggleBtn');
+  if (!btn) return;
+  btn.classList.toggle('playing', playing);
+  btn.textContent = playing ? '❚❚' : '▶';
+  btn.title = playing ? '일시정지' : '플레이리스트 재생';
+}
+
+function toggleAudio() {
+  if (!ytReady || !ytPlayer) {
+    pendingPlay = true;
+    setAudioUI(true);
+    toast('플레이리스트 불러오는 중…');
+    return;
+  }
+  try {
+    if (audioPlaying) {
+      ytPlayer.pauseVideo();
+      setAudioUI(false);
+    } else {
+      ytPlayer.playVideo();
+      setAudioUI(true);
+    }
+  } catch (e) {
+    toast('재생을 다시 눌러 주세요.');
+  }
+}
+
+/* ── HELPERS ── */
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, m => ({
     '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
   }[m]));
+}
+
+function toLines(v) {
+  if (Array.isArray(v)) return v.map(x => String(x || '').trim()).filter(Boolean);
+  return String(v || '').split('\n').map(x => x.trim()).filter(Boolean);
 }
 
 function splitCsv(v) {
@@ -754,20 +744,9 @@ function splitCsv(v) {
   return String(v || '').split(',').map(s => s.trim()).filter(Boolean);
 }
 
-function toYouTubeEmbed(url) {
-  if (!url) return '';
-  const u = url.trim();
-  let id = '';
-  const m1 = u.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
-  const m2 = u.match(/[?&]v=([A-Za-z0-9_-]{11})/);
-  const m3 = u.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{11})/);
-  const m4 = u.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{11})/);
-  id = (m1 && m1[1]) || (m2 && m2[1]) || (m3 && m3[1]) || (m4 && m4[1]) || '';
-  return id ? `https://www.youtube.com/embed/${id}` : '';
-}
-
 function toast(msg) {
   const el = document.getElementById('toast');
+  if (!el) return;
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(window._t);
@@ -775,9 +754,8 @@ function toast(msg) {
 }
 
 function saveDraft() {
-  try { localStorage.setItem('doodledoodle_v3_draft', JSON.stringify(data)); } catch (e) {
-    toast('브라우저 임시 저장 용량 초과 — data.json으로 내려받아 저장하세요!');
-  }
+  try { localStorage.setItem('doodledoodle_v3_draft', JSON.stringify(data)); }
+  catch (e) { toast('임시 저장 용량 초과 — data.json으로 내려받으세요!'); }
 }
 
 function loadDraft() {
@@ -787,39 +765,39 @@ function loadDraft() {
   } catch (e) { return null; }
 }
 
-function ensureCategories(obj) {
-  if (!Array.isArray(obj.categories) || !obj.categories.length) {
-    const fromIssues = Array.from(new Set((obj.issues || []).map(i => i.category).filter(Boolean)));
-    obj.categories = fromIssues.length ? fromIssues : ['음감노트', '도슨트', '인터뷰', '기고'];
+function normalizeData(obj) {
+  const base = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  const merged = Object.assign(base, obj || {});
+  merged.site = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA.site)), (obj && obj.site) || {});
+  if (!Array.isArray(merged.issues)) merged.issues = [];
+  if (!Array.isArray(merged.categories) || !merged.categories.length) {
+    const found = Array.from(new Set(merged.issues.map(i => i.category).filter(Boolean)));
+    merged.categories = found.length ? found : ['음감노트', '도슨트', '인터뷰', '기고'];
   }
-  return obj;
+  return merged;
 }
 
+/* ── INIT ── */
 async function init() {
   try {
     const res = await fetch('data.json?t=' + Date.now(), { cache: 'no-store' });
     if (res.ok) {
-      const remote = await res.json();
-      data = ensureCategories({ ...structuredClone(DEFAULT_DATA), ...remote, site: { ...DEFAULT_DATA.site, ...(remote.site || {}) } });
+      data = normalizeData(await res.json());
     }
   } catch (e) {
     const draft = loadDraft();
-    if (draft) data = ensureCategories({ ...structuredClone(DEFAULT_DATA), ...draft, site: { ...DEFAULT_DATA.site, ...(draft.site || {}) } });
+    if (draft) data = normalizeData(draft);
   }
-  renderAll();
+  try { renderAll(); } catch (err) { console.error('renderAll error:', err); }
   checkHashOpen();
   window.addEventListener('hashchange', checkHashOpen);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 }
 
 function checkHashOpen() {
-  if (location.hash === '#studio') {
-    showView('studio');
-    return;
-  }
+  if (location.hash === '#studio') { showView('studio'); return; }
   if (location.hash.startsWith('#issue=')) {
-    const id = decodeURIComponent(location.hash.slice(7));
-    openIssue(id);
+    openIssue(decodeURIComponent(location.hash.slice(7)));
   }
 }
 
@@ -837,7 +815,8 @@ function handleSecretTap() {
 
 function showView(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById('view-' + name).classList.add('active');
+  const target = document.getElementById('view-' + name);
+  if (target) target.classList.add('active');
   if (name === 'studio') {
     renderStudio();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -851,6 +830,7 @@ function switchStudioTab(name, btn) {
   document.getElementById('st-' + name).classList.add('active');
 }
 
+/* ── RENDERERS ── */
 function renderAll() {
   renderSite();
   renderHero();
@@ -859,19 +839,17 @@ function renderAll() {
 }
 
 function renderSite() {
-  const s = data.site;
-  document.title = `${s.title} — ${s.brand}`;
-  document.getElementById('hdr-brand').textContent = s.brand;
-  document.getElementById('hdr-title').textContent = s.title;
-  const ytEmbed = toYouTubeEmbed(s.topYoutube || DEFAULT_TOP_YT) || toYouTubeEmbed(DEFAULT_TOP_YT);
-  document.getElementById('topYtFrame').src = ytEmbed;
-  document.getElementById('txt-intro-lines').innerHTML = (s.introLines || []).map(l => `<p>${esc(l)}</p>`).join('');
+  const s = data.site || {};
+  document.title = `${s.title || '두드리기'} — ${s.brand || 'doodle doodle'}`;
+  document.getElementById('hdr-brand').textContent = s.brand || '‘doodle doodle’';
+  document.getElementById('hdr-title').textContent = s.title || '두드리기';
+  document.getElementById('txt-intro-lines').innerHTML = toLines(s.introLines).map(l => `<p>${esc(l)}</p>`).join('');
   document.getElementById('txt-doodle-note').textContent = s.doodleNote || '';
   document.getElementById('txt-mission').textContent = s.mission || '';
   const pdf = s.defaultPdf || 'note.pdf';
   document.getElementById('btn-top-pdf').href = pdf;
   document.getElementById('footPdfLink').href = pdf;
-  document.getElementById('txt-footer-bottom').textContent = s.footerBottom || '';
+  document.getElementById('txt-footer-bottom').textContent = s.footerBottom || 'Copyright © 2026 Seulki Solène Woo.';
 }
 
 function getPinnedIssues() {
@@ -889,23 +867,24 @@ function renderHero() {
   if (heroIdx >= list.length) heroIdx = 0;
   const it = list[heroIdx];
   const artists = splitCsv(it.meta);
+  const tone = it.coverTone || it.tone || '#c8dde5';
   const coverInner = it.cover
     ? `<img class="book-cover-img" src="${esc(it.cover)}" alt="${esc(it.title)}">`
-    : `<div class="book-cover-blank" style="background:linear-gradient(155deg,${esc(it.tone || '#b0cdd8')},${esc(it.tone || '#b0cdd8')}dd)"></div>`;
+    : `<div class="book-cover-blank" style="background:linear-gradient(155deg,${esc(tone)},${esc(tone)}cc)"></div>`;
 
   grid.innerHTML = `
-    <div class="book-wrap" onclick="openIssue('${esc(it.id)}')" role="button" tabindex="0" aria-label="${esc(it.title)} 열기">
+    <div class="book-wrap" onclick="openIssue('${esc(it.id)}')" role="button" tabindex="0">
       <div class="book-3d">${coverInner}</div>
     </div>
     <div class="hero-info" onclick="openIssue('${esc(it.id)}')">
-      <div class="hero-kicker">${esc(it.issue || 'featured issue')} · ${esc(it.category || '')}</div>
-      <h1 class="hero-title">${esc(it.title)}</h1>
+      <div class="hero-kicker">${esc(it.issue || 'featured')} · ${esc(it.category || '')}</div>
+      <h1 class="hero-title">${esc(it.title || '')}</h1>
       ${it.summary ? `<p class="hero-summary">${esc(it.summary)}</p>` : ''}
       ${artists.length ? `<div class="hero-meta-row">${artists.map(a => `<span class="meta-pill">${esc(a)}</span>`).join('')}</div>` : ''}
-      <div class="hero-subline">${esc(it.date || '')}${it.youtube ? ' · Full Album 포함' : ''}${(it.pdf || data.site.defaultPdf) ? ' · PDF 뷰어' : ''}</div>
+      <div class="hero-subline">${esc(it.date || '')}${it.youtube ? ' · Full Album' : ''}</div>
       ${list.length > 1 ? `
         <div class="hero-switch" onclick="event.stopPropagation()">
-          ${list.map((_, i) => `<button class="hero-dot ${i===heroIdx?'active':''}" type="button" onclick="heroIdx=${i};renderHero()" aria-label="고정 글 ${i+1}"></button>`).join('')}
+          ${list.map((_, i) => `<button class="hero-dot ${i===heroIdx?'active':''}" type="button" onclick="heroIdx=${i};renderHero()"></button>`).join('')}
         </div>
       ` : ''}
     </div>
@@ -914,19 +893,26 @@ function renderHero() {
 
 function renderSampleNote() {
   const n = data.sampleNote || DEFAULT_DATA.sampleNote;
+  const title = n.title || n.album || '';
+  const sub = n.sub || n.meta || '';
+  const cuts = n.cuts || [];
   document.getElementById('sampleNoteCard').innerHTML = `
     <div class="note-card-head">
-      <div class="note-album">${esc(n.album)}</div>
-      <div class="note-meta">${esc(n.meta)}</div>
+      <div class="note-album">${esc(title)}</div>
+      <div class="note-meta">${esc(sub)}</div>
     </div>
     <div class="cuts">
-      ${(n.cuts || []).map(c => `
-        <div class="cut ${c.empty ? 'empty' : ''}">
-          <div class="cut-num">${esc(c.label)}</div>
-          <div class="cut-text">${esc(c.text)}</div>
-        </div>
-      `).join('')}
+      ${cuts.map(c => {
+        const isBlank = !!(c.blank || c.empty);
+        const label = c.n || c.label || '';
+        const text = isBlank ? (c.text || '미래의 내 마음이 변할 때 채울 빈칸') : (c.text || '');
+        return `<div class="cut ${isBlank ? 'empty' : ''}">
+          <div class="cut-num">${esc(label)}</div>
+          <div class="cut-text">${esc(text)}</div>
+        </div>`;
+      }).join('')}
     </div>
+    ${n.lyric ? `<div class="note-lyric">${esc(n.lyric)}</div>` : ''}
   `;
 }
 
@@ -953,25 +939,24 @@ function renderArchive() {
   }
   grid.innerHTML = filtered.map(it => {
     const artists = splitCsv(it.meta);
+    const tone = it.coverTone || it.tone || '#c8dde5';
     return `
       <article class="card" onclick="openIssue('${esc(it.id)}')">
-        <div class="card-cover-box" style="background:${esc(it.tone || '#c8dde5')}">
+        <div class="card-cover-box" style="background:${esc(tone)}">
           ${it.cover ? `<img src="${esc(it.cover)}" alt="${esc(it.title)}">` : ''}
         </div>
-        <div class="card-body">
-          <div class="card-kicker">
-            <span class="card-cat">${esc(it.category || '')}</span>
-            <span>${esc(it.date || '')}</span>
-          </div>
-          <h3 class="card-title">${esc(it.title)}</h3>
-          ${artists.length ? `<div class="card-artists">${artists.map(a => `<span class="artist-chip">${esc(a)}</span>`).join('')}</div>` : ''}
+        <div class="card-kicker">
+          <span class="card-cat">${esc(it.category || '')}</span>
+          <span>${esc(it.date || '')}</span>
         </div>
+        <h3 class="card-title">${esc(it.title || '')}</h3>
+        ${artists.length ? `<div class="card-artists">${artists.map(a => `<span class="artist-chip">${esc(a)}</span>`).join('')}</div>` : ''}
       </article>
     `;
   }).join('');
 }
 
-/* ── POPUP MODAL (YOUTUBE + PDF VIEWER) ── */
+/* ── POPUP MODAL ── */
 function openIssue(id) {
   const it = (data.issues || []).find(x => x.id === id);
   if (!it) return;
@@ -984,7 +969,7 @@ function openIssue(id) {
   const embed = toYouTubeEmbed(it.youtube);
   if (embed) {
     ytWrap.style.display = 'block';
-    ytWrap.innerHTML = `<iframe src="${esc(embed)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen title="Full Album Video"></iframe>`;
+    ytWrap.innerHTML = `<iframe src="${esc(embed)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
   } else {
     ytWrap.style.display = 'none';
     ytWrap.innerHTML = '';
@@ -1035,11 +1020,11 @@ function renderStudio() {
   catSel.innerHTML = (data.categories || []).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   if (prevCat && data.categories.includes(prevCat)) catSel.value = prevCat;
 
-  const s = data.site;
+  const s = data.site || {};
   document.getElementById('s-brand').value = s.brand || '';
   document.getElementById('s-title').value = s.title || '';
   document.getElementById('s-top-yt').value = s.topYoutube || DEFAULT_TOP_YT;
-  document.getElementById('s-intro').value = (s.introLines || []).join('\n');
+  document.getElementById('s-intro').value = toLines(s.introLines).join('\n');
   document.getElementById('s-doodle').value = s.doodleNote || '';
   document.getElementById('s-mission').value = s.mission || '';
   document.getElementById('s-pdf').value = s.defaultPdf || 'note.pdf';
@@ -1084,9 +1069,8 @@ function handleCoverUpload(e) {
       const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
       document.getElementById('f-cover').value = dataUrl;
       const prev = document.getElementById('coverPreview');
-      prev.src = dataUrl;
-      prev.style.display = 'block';
-      toast('표지 이미지가 압축되어 준비됐어요!');
+      prev.src = dataUrl; prev.style.display = 'block';
+      toast('표지 이미지 압축 완료!');
     };
     img.src = ev.target.result;
   };
@@ -1097,8 +1081,7 @@ function clearCover() {
   document.getElementById('f-cover').value = '';
   document.getElementById('f-cover-file').value = '';
   const prev = document.getElementById('coverPreview');
-  prev.src = '';
-  prev.style.display = 'none';
+  prev.src = ''; prev.style.display = 'none';
 }
 
 let pendingPdfBlob = null;
@@ -1108,24 +1091,23 @@ function handlePdfPick(e) {
   pendingPdfBlob = URL.createObjectURL(file);
   const safeName = file.name.replace(/\s+/g, '-');
   document.getElementById('f-pdf').value = `pdfs/${safeName}`;
-  document.getElementById('pdfPickHint').innerHTML = `선택됨: <strong>${esc(safeName)}</strong> — 저장 후 <strong>미리보기</strong>로 바로 확인 가능! 실사이트 반영 시 이 파일을 레포 <code>pdfs/${esc(safeName)}</code> 경로에 함께 올려 주세요.`;
-  toast('PDF가 선택됐어요!');
+  document.getElementById('pdfPickHint').innerHTML = `선택됨: <strong>${esc(safeName)}</strong> — 저장 후 미리보기 가능! GitHub 레포 <code>pdfs/${esc(safeName)}</code>에도 같이 올려 주세요.`;
+  toast('PDF 선택 완료!');
 }
 
 function saveIssueForm(e) {
   e.preventDefault();
   const id = document.getElementById('f-id').value || ('issue-' + Date.now().toString(36));
-  if (pendingPdfBlob) {
-    sessionPdfBlobUrls[id] = pendingPdfBlob;
-    pendingPdfBlob = null;
-  }
+  if (pendingPdfBlob) { sessionPdfBlobUrls[id] = pendingPdfBlob; pendingPdfBlob = null; }
+  const toneVal = document.getElementById('f-tone').value;
   const item = {
     id,
     issue: document.getElementById('f-issue').value.trim(),
     category: document.getElementById('f-cat').value,
     title: document.getElementById('f-title').value.trim(),
     date: document.getElementById('f-date').value,
-    tone: document.getElementById('f-tone').value,
+    coverTone: toneVal,
+    tone: toneVal,
     cover: document.getElementById('f-cover').value.trim(),
     pdf: document.getElementById('f-pdf').value.trim(),
     youtube: document.getElementById('f-youtube').value.trim(),
@@ -1138,11 +1120,8 @@ function saveIssueForm(e) {
   const idx = data.issues.findIndex(x => x.id === id);
   if (idx >= 0) data.issues[idx] = item;
   else data.issues.unshift(item);
-  saveDraft();
-  renderAll();
-  renderStudio();
-  resetIssueForm();
-  toast('임시 저장 완료! data.json 내려받아 GitHub에 올리면 반영돼요.');
+  saveDraft(); renderAll(); renderStudio(); resetIssueForm();
+  toast('임시 저장 완료! data.json 내려받아 올리세요.');
 }
 
 function editIssue(id) {
@@ -1153,7 +1132,7 @@ function editIssue(id) {
   document.getElementById('f-cat').value = it.category || data.categories[0] || '';
   document.getElementById('f-title').value = it.title || '';
   document.getElementById('f-date').value = it.date || '';
-  document.getElementById('f-tone').value = it.tone || '#b0cdd8';
+  document.getElementById('f-tone').value = it.coverTone || it.tone || '#b0cdd8';
   document.getElementById('f-cover').value = it.cover || '';
   const prev = document.getElementById('coverPreview');
   if (it.cover) { prev.src = it.cover; prev.style.display = 'block'; } else { prev.style.display = 'none'; }
@@ -1171,16 +1150,14 @@ function editIssue(id) {
 function resetIssueForm() {
   document.getElementById('f-id').value = '';
   document.querySelector('#st-issues form').reset();
-  clearCover();
-  pendingPdfBlob = null;
+  clearCover(); pendingPdfBlob = null;
   document.getElementById('f-submit').textContent = '발행물 저장';
 }
 
 function deleteIssue(id) {
   if (!confirm('이 발행물을 삭제할까요?')) return;
   data.issues = data.issues.filter(x => x.id !== id);
-  saveDraft(); renderAll(); renderStudio();
-  toast('삭제됐어요.');
+  saveDraft(); renderAll(); renderStudio(); toast('삭제됐어요.');
 }
 
 function addCategory() {
@@ -1188,10 +1165,8 @@ function addCategory() {
   const name = inp.value.trim();
   if (!name) return;
   if (data.categories.includes(name)) { toast('이미 있는 카테고리예요.'); return; }
-  data.categories.push(name);
-  inp.value = '';
-  saveDraft(); renderAll(); renderStudio();
-  toast(`'${name}' 추가됐어요!`);
+  data.categories.push(name); inp.value = '';
+  saveDraft(); renderAll(); renderStudio(); toast(`'${name}' 추가!`);
 }
 
 function renameCategory(i) {
@@ -1202,17 +1177,15 @@ function renameCategory(i) {
   data.categories[i] = newName;
   data.issues.forEach(it => { if (it.category === oldName) it.category = newName; });
   if (activeCat === oldName) activeCat = newName;
-  saveDraft(); renderAll(); renderStudio();
-  toast(`'${oldName}' → '${newName}' 변경 완료!`);
+  saveDraft(); renderAll(); renderStudio(); toast(`'${oldName}' → '${newName}' 변경!`);
 }
 
 function deleteCategory(i) {
   const name = data.categories[i];
-  if (data.categories.length <= 1) { toast('최소 1개 카테고리는 있어야 해요.'); return; }
+  if (data.categories.length <= 1) { toast('최소 1개 카테고리는 필요해요.'); return; }
   if (!confirm(`'${name}' 카테고리를 삭제할까요?`)) return;
   data.categories.splice(i, 1);
-  saveDraft(); renderAll(); renderStudio();
-  toast('삭제됐어요.');
+  saveDraft(); renderAll(); renderStudio(); toast('삭제됐어요.');
 }
 
 function saveSiteForm(e) {
@@ -1220,22 +1193,23 @@ function saveSiteForm(e) {
   data.site.brand = document.getElementById('s-brand').value.trim();
   data.site.title = document.getElementById('s-title').value.trim();
   data.site.topYoutube = document.getElementById('s-top-yt').value.trim() || DEFAULT_TOP_YT;
-  data.site.introLines = document.getElementById('s-intro').value.split('\n').map(s => s.trim()).filter(Boolean);
+  data.site.introLines = document.getElementById('s-intro').value.trim();
   data.site.doodleNote = document.getElementById('s-doodle').value.trim();
   data.site.mission = document.getElementById('s-mission').value.trim();
   data.site.defaultPdf = document.getElementById('s-pdf').value.trim() || 'note.pdf';
   data.site.footerBottom = document.getElementById('s-footer').value.trim();
-  saveDraft(); renderSite();
-  toast('홈 문구·플레이리스트가 저장됐어요!');
+  if (ytReady && ytPlayer) {
+    const newId = extractYouTubeId(data.site.topYoutube);
+    if (newId) ytPlayer.cueVideoById(newId);
+  }
+  saveDraft(); renderSite(); toast('저장 완료!');
 }
 
 function exportJson() {
-  const payload = { ...data, updatedAt: new Date().toISOString().slice(0, 10) };
+  const payload = Object.assign({}, data, { updatedAt: new Date().toISOString().slice(0, 10) });
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'data.json';
-  a.click();
+  a.href = URL.createObjectURL(blob); a.download = 'data.json'; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1500);
   toast('data.json 다운로드 완료!');
 }
@@ -1247,14 +1221,11 @@ function importJsonFile(e) {
   const r = new FileReader();
   r.onload = () => {
     try {
-      const parsed = JSON.parse(r.result);
-      data = ensureCategories({ ...structuredClone(DEFAULT_DATA), ...parsed, site: { ...DEFAULT_DATA.site, ...(parsed.site || {}) } });
-      saveDraft(); renderAll(); renderStudio();
-      toast('data.json 불러오기 완료!');
+      data = normalizeData(JSON.parse(r.result));
+      saveDraft(); renderAll(); renderStudio(); toast('data.json 불러오기 완료!');
     } catch (err) { toast('JSON 형식을 확인해 주세요.'); }
   };
-  r.readAsText(file);
-  e.target.value = '';
+  r.readAsText(file); e.target.value = '';
 }
 
 init();
